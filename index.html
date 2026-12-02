@@ -31,6 +31,8 @@
       --danger-soft: #fef2f2;
       --info: #2563eb;
       --info-soft: #eff6ff;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
       --radius: 12px;
       --radius-sm: 8px;
       --shadow: 0 1px 3px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.04);
@@ -60,16 +62,18 @@
 
     /* Views visibility */
     .view-screen {
-      display: none;
+      display: none !important;
     }
-    .view-screen.active {
-      display: block;
+    #authScreen.active {
+      display: flex !important;
+    }
+    #appScreen.active {
+      display: block !important;
     }
 
     /* ---------------- หน้าแรก: จอเข้าสู่ระบบ / สมัครสมาชิก ---------------- */
     .auth-page-wrapper {
       min-height: 100vh;
-      display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -238,6 +242,24 @@
       font-weight: 700;
     }
 
+    .role-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .role-badge.admin {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+    .role-badge.staff {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
     .container {
       max-width: 1200px;
       margin: 0 auto;
@@ -399,6 +421,15 @@
 
     .btn-accent:hover {
       background: #23533e;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: #fff;
+    }
+
+    .btn-warning:hover {
+      background: #b45309;
     }
 
     .btn-danger-ghost {
@@ -795,7 +826,7 @@
     }
 
     .modal-card-lg {
-      max-width: 660px;
+      max-width: 720px;
     }
 
     .modal-header {
@@ -824,6 +855,32 @@
       justify-content: space-between;
       gap: var(--space-2);
       background: var(--surface-alt);
+    }
+
+    /* Logs & Users Table */
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .admin-table th, .admin-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .admin-table th {
+      background: var(--surface-alt);
+      font-weight: 600;
+    }
+
+    .badge-pending {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
     }
 
     /* Activity Log List */
@@ -858,34 +915,25 @@
       text-transform: uppercase;
     }
 
-    .log-tag.create {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
+    .log-tag.create { background: var(--accent-soft); color: var(--accent); }
+    .log-tag.edit { background: var(--info-soft); color: var(--info); }
+    .log-tag.delete { background: var(--danger-soft); color: var(--danger); }
+    .log-tag.register { background: #fef3c7; color: #b45309; }
+    .log-tag.request { background: var(--warning-soft); color: var(--warning); }
+    .log-tag.approve { background: #dcfce7; color: #15803d; }
+    .log-tag.reject { background: #fee2e2; color: #991b1b; }
 
-    .log-tag.edit {
-      background: var(--info-soft);
-      color: var(--info);
-    }
+    .log-content { flex: 1; }
+    .log-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .log-tag.delete {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    .log-tag.register {
-      background: #fef3c7;
-      color: #b45309;
-    }
-
-    .log-content {
-      flex: 1;
-    }
-
-    .log-meta {
+    .notify-count-bubble {
+      background: var(--danger);
+      color: #fff;
       font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 10px;
+      margin-left: 4px;
     }
   </style>
 </head>
@@ -914,8 +962,8 @@
       <div class="auth-card-body">
         <form id="landingAuthForm" novalidate>
           <div class="form-group" id="groupDisplayName" style="display: none;">
-            <label class="form-label" for="authDisplayName">ชื่อผู้ใช้งาน / ชื่อเชฟ *</label>
-            <input type="text" id="authDisplayName" class="input" placeholder="เช่น เชฟต้น หรือ นพรัตน์">
+            <label class="form-label" for="authDisplayName">ชื่อผู้ใช้งาน / ชื่อพนักงาน *</label>
+            <input type="text" id="authDisplayName" class="input" placeholder="เช่น เชฟต้น หรือ พนักงาน A">
           </div>
 
           <div class="form-group">
@@ -936,7 +984,7 @@
         </form>
 
         <p class="auth-hint">
-          * ข้อมูลชื่อและเบอร์โทรจะนำไปบันทึกประวัติการสร้างและแก้ไขสูตรอาหารโดยอัตโนมัติ
+          * ระบบจะบันทึกบทบาทและชื่อผู้ดำเนินการในประวัติกิจกรรมของสูตรอาหารโดยอัตโนมัติ
         </p>
       </div>
     </div>
@@ -961,6 +1009,14 @@
         </div>
         <div class="header-actions">
           <div id="userHeaderArea"></div>
+          <!-- ปุ่มเฉพาะแอดมิน -->
+          <button type="button" class="btn btn-secondary btn-sm" id="btnOpenApprovals" style="display:none;">
+            📥 รออนุมัติ <span id="approvalCountBadge" class="notify-count-bubble" style="display:none;">0</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnOpenUsersModal" style="display:none;">
+            👥 จัดการสมาชิก
+          </button>
+
           <button type="button" class="btn btn-secondary btn-sm" id="btnOpenLogs">📜 ประวัติกิจกรรม</button>
           <button type="button" class="btn btn-secondary btn-sm" id="btnConfig">ตั้งค่า Firebase</button>
           <button type="button" class="btn btn-primary" id="btnAddMenuHeader">
@@ -1020,17 +1076,61 @@
     </div>
   </div>
 
+  <!-- Modal แอดมิน: จัดการสมาชิก (Admin Manage Users) -->
+  <div class="modal-backdrop" id="usersModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">👥 จัดการสมาชิกและกำหนดสิทธิ์ (Admin Only)</h3>
+        <button type="button" class="btn-danger-ghost" id="btnCloseUsersModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 13px; color: var(--muted); margin: 0 0 var(--space-3) 0;">
+          แอดมินสามารถแก้ไขชื่อ, เปลี่ยนบทบาท (Admin/Staff), แก้ไขรหัสผ่าน หรือลบพนักงานออกจากระบบได้ที่นี่
+        </p>
+        <div class="table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ชื่อสมาชิก</th>
+                <th>เบอร์โทร</th>
+                <th>บทบาท (Role)</th>
+                <th style="text-align: right;">การจัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content: flex-end;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnDismissUsersModal">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal แอดมิน: รายการขออนุมัติแก้ไข (Approval Queue Modal) -->
+  <div class="modal-backdrop" id="approvalsModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">📥 รายการคำขอแก้ไขเมนูรออนุมัติ</h3>
+        <button type="button" class="btn-danger-ghost" id="btnCloseApprovalsModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="approvalsListContainer"></div>
+      </div>
+      <div class="modal-footer" style="justify-content: flex-end;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnDismissApprovalsModal">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal บันทึกประวัติกิจกรรม (Audit Log Modal) -->
   <div class="modal-backdrop" id="logsModal" role="dialog" aria-modal="true">
     <div class="modal-card modal-card-lg">
       <div class="modal-header">
-        <h3 class="modal-title">📜 ประวัติกิจกรรม (เพิ่ม / แก้ไข / ลบเมนู)</h3>
+        <h3 class="modal-title">📜 ประวัติกิจกรรม (เพิ่ม / ขอแก้ไข / อนุมัติ / ลบ)</h3>
         <button type="button" class="btn-danger-ghost" id="btnCloseLogsModal">✕</button>
       </div>
       <div class="modal-body">
-        <p style="font-size: 13px; color: var(--muted); margin: 0 0 var(--space-3) 0;">
-          บันทึกตรวจสอบย้อนหลังแบบเรียลไทม์ เพื่อดูว่าใครเป็นผู้ปรับปรุงหรือจัดการเมนูอาหารในระบบ
-        </p>
         <div id="logsContainer"></div>
       </div>
       <div class="modal-footer" style="justify-content: flex-end;">
@@ -1087,22 +1187,24 @@
   <script>
     (function () {
       /**
-       * ค่าคอนฟิกกลางจาก Firebase Console:
-       * นำค่าจริงมาใส่ที่นี่ก่อน Deploy ขึ้น Firebase Hosting เพื่อให้ทุกเครื่องซิงก์ข้อมูลตรงกัน
+       * ค่าคอนฟิกกลางจาก Firebase Console
        */
       const BUILTIN_FIREBASE_CONFIG = {
-        apiKey: "",             // เช่น "AIzaSy..."
-        authDomain: "",         // เช่น "my-recipes.firebaseapp.com"
-        projectId: "",          // เช่น "my-recipes"
-        storageBucket: "",      // เช่น "my-recipes.appspot.com"
-        messagingSenderId: "",  // เช่น "1234567890"
-        appId: ""               // เช่น "1:1234567890:web:abcdef"
-      };
+        apiKey: "AIzaSyAEwHZcOt1JLgUL2m-K1R9rggCxeiMHV_c",
+  authDomain: "recipes-9bf8c.firebaseapp.com",
+  projectId: "recipes-9bf8c",
+  storageBucket: "recipes-9bf8c.firebasestorage.app",
+  messagingSenderId: "906965866428",
+  appId: "1:906965866428:web:f3d0d43ba3159bd925bdb9",
+  measurementId: "G-N4RPSY2GBB"
+};
 
       let db = null;
       let menus = [];
       let activityLogs = [];
-      let currentUser = null; // { phone, name }
+      let pendingApprovals = [];
+      let registeredUsers = [];
+      let currentUser = null; // { phone, name, role: 'admin' | 'staff' }
       let selectedMenuId = null;
       let viewMode = 'detail'; // 'detail' | 'form'
       let editingMenuId = null;
@@ -1113,7 +1215,7 @@
       const authScreen = document.getElementById('authScreen');
       const appScreen = document.getElementById('appScreen');
 
-      // Auth elements on Landing Screen
+      // Auth elements
       const tabAuthLogin = document.getElementById('tabAuthLogin');
       const tabAuthRegister = document.getElementById('tabAuthRegister');
       const landingAuthForm = document.getElementById('landingAuthForm');
@@ -1124,12 +1226,15 @@
       const authErrorMsg = document.getElementById('authErrorMsg');
       const btnSubmitAuth = document.getElementById('btnSubmitAuth');
 
-      // App DOM Elements
+      // App DOM
       const menuListContainer = document.getElementById('menuListContainer');
       const mainPanel = document.getElementById('mainPanel');
       const btnAddMenuHeader = document.getElementById('btnAddMenuHeader');
       const btnConfig = document.getElementById('btnConfig');
       const btnOpenLogs = document.getElementById('btnOpenLogs');
+      const btnOpenUsersModal = document.getElementById('btnOpenUsersModal');
+      const btnOpenApprovals = document.getElementById('btnOpenApprovals');
+      const approvalCountBadge = document.getElementById('approvalCountBadge');
       const statusBanner = document.getElementById('statusBanner');
       const menuSearchInput = document.getElementById('menuSearchInput');
       const btnClearSearch = document.getElementById('btnClearSearch');
@@ -1147,6 +1252,16 @@
       const logsContainer = document.getElementById('logsContainer');
       const btnCloseLogsModal = document.getElementById('btnCloseLogsModal');
       const btnDismissLogsModal = document.getElementById('btnDismissLogsModal');
+
+      const usersModal = document.getElementById('usersModal');
+      const usersTableBody = document.getElementById('usersTableBody');
+      const btnCloseUsersModal = document.getElementById('btnCloseUsersModal');
+      const btnDismissUsersModal = document.getElementById('btnDismissUsersModal');
+
+      const approvalsModal = document.getElementById('approvalsModal');
+      const approvalsListContainer = document.getElementById('approvalsListContainer');
+      const btnCloseApprovalsModal = document.getElementById('btnCloseApprovalsModal');
+      const btnDismissApprovalsModal = document.getElementById('btnDismissApprovalsModal');
 
       const configModal = document.getElementById('configModal');
       const btnCloseModal = document.getElementById('btnCloseModal');
@@ -1190,6 +1305,10 @@
         statusBanner.style.display = 'block';
       }
 
+      function isAdmin() {
+        return currentUser && currentUser.role === 'admin';
+      }
+
       // ----------------- Screen Routing -----------------
       function updateScreenState() {
         if (currentUser) {
@@ -1205,7 +1324,6 @@
         }
       }
 
-      // ----------------- User Authentication -----------------
       function loadCurrentUser() {
         const stored = localStorage.getItem('recipe_current_user');
         if (stored) {
@@ -1220,12 +1338,26 @@
 
       function renderUserHeader() {
         if (currentUser) {
+          const roleClass = isAdmin() ? 'admin' : 'staff';
+          const roleName = isAdmin() ? 'แอดมิน' : 'พนักงาน';
+
           userHeaderArea.innerHTML =
             '<div class="user-profile-badge">' +
               '<span class="user-avatar">' + escapeHtml((currentUser.name || currentUser.phone || 'U').charAt(0).toUpperCase()) + '</span>' +
               '<span style="font-weight: 600;">' + escapeHtml(currentUser.name || currentUser.phone) + '</span>' +
+              '<span class="role-badge ' + roleClass + '">' + roleName + '</span>' +
               '<button type="button" class="btn-danger-ghost" id="btnLogout" style="padding: 2px 6px; font-size: 11px;">ออกจากระบบ</button>' +
             '</div>';
+
+          // ปุ่มควบคุมของแอดมิน
+          if (isAdmin()) {
+            btnOpenUsersModal.style.display = 'inline-flex';
+            btnOpenApprovals.style.display = 'inline-flex';
+            updateApprovalBadge();
+          } else {
+            btnOpenUsersModal.style.display = 'none';
+            btnOpenApprovals.style.display = 'none';
+          }
 
           document.getElementById('btnLogout').addEventListener('click', function () {
             if (confirm('คุณต้องการออกจากระบบหรือไม่?')) {
@@ -1234,6 +1366,17 @@
               updateScreenState();
             }
           });
+        }
+      }
+
+      function updateApprovalBadge() {
+        if (!isAdmin()) return;
+        const count = pendingApprovals.filter(p => p.status === 'pending').length;
+        if (count > 0) {
+          approvalCountBadge.textContent = count;
+          approvalCountBadge.style.display = 'inline-block';
+        } else {
+          approvalCountBadge.style.display = 'none';
         }
       }
 
@@ -1282,29 +1425,35 @@
 
         if (authMode === 'register') {
           if (!displayName) {
-            authErrorMsg.textContent = 'กรุณากรอกชื่อผู้ใช้งานหรือชื่อเชฟ';
+            authErrorMsg.textContent = 'กรุณากรอกชื่อผู้ใช้งานหรือชื่อพนักงาน';
             authErrorMsg.classList.add('visible');
             return;
           }
 
           if (db) {
-            db.collection('users').doc(phone).get().then(doc => {
-              if (doc.exists) {
-                authErrorMsg.textContent = 'เบอร์โทรนี้มีการสมัครสมาชิกไว้แล้ว กรุณากดเข้าสู่ระบบ';
-                authErrorMsg.classList.add('visible');
-              } else {
-                db.collection('users').doc(phone).set({
-                  phone: phone,
-                  name: displayName,
-                  password: password,
-                  createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                }).then(() => {
-                  currentUser = { phone: phone, name: displayName };
-                  localStorage.setItem('recipe_current_user', JSON.stringify(currentUser));
-                  recordActivity('register', 'สมาชิกใหม่', 'ลงทะเบียนและเข้าสู่ระบบ');
-                  updateScreenState();
-                });
-              }
+            db.collection('users').get().then(snapshot => {
+              const isFirstUser = snapshot.empty;
+              const role = isFirstUser ? 'admin' : 'staff'; // บัญชีแรกสุดเป็น Admin เสมอ
+
+              db.collection('users').doc(phone).get().then(doc => {
+                if (doc.exists) {
+                  authErrorMsg.textContent = 'เบอร์โทรนี้มีการสมัครสมาชิกไว้แล้ว กรุณากดเข้าสู่ระบบ';
+                  authErrorMsg.classList.add('visible');
+                } else {
+                  db.collection('users').doc(phone).set({
+                    phone: phone,
+                    name: displayName,
+                    password: password,
+                    role: role,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                  }).then(() => {
+                    currentUser = { phone, name: displayName, role };
+                    localStorage.setItem('recipe_current_user', JSON.stringify(currentUser));
+                    recordActivity('register', 'สมาชิกใหม่', `ลงทะเบียนในบทบาท [${role === 'admin' ? 'แอดมิน' : 'พนักงาน'}]`);
+                    updateScreenState();
+                  });
+                }
+              });
             }).catch(err => {
               authErrorMsg.textContent = 'เกิดข้อผิดพลาด: ' + err.message;
               authErrorMsg.classList.add('visible');
@@ -1317,11 +1466,13 @@
               authErrorMsg.classList.add('visible');
               return;
             }
-            users[phone] = { phone, name: displayName, password };
+            const isFirst = Object.keys(users).length === 0;
+            const role = isFirst ? 'admin' : 'staff';
+            users[phone] = { phone, name: displayName, password, role };
             localStorage.setItem('local_recipe_users', JSON.stringify(users));
-            currentUser = { phone, name: displayName };
+            currentUser = { phone, name: displayName, role };
             localStorage.setItem('recipe_current_user', JSON.stringify(currentUser));
-            recordActivity('register', 'สมาชิกใหม่', 'ลงทะเบียนและเข้าสู่ระบบ');
+            recordActivity('register', 'สมาชิกใหม่', `ลงทะเบียนในบทบาท [${role === 'admin' ? 'แอดมิน' : 'พนักงาน'}]`);
             updateScreenState();
           }
         } else {
@@ -1332,7 +1483,12 @@
                 authErrorMsg.textContent = 'เบอร์โทรหรือรหัสผ่านไม่ถูกต้อง';
                 authErrorMsg.classList.add('visible');
               } else {
-                currentUser = { phone: phone, name: doc.data().name || phone };
+                const data = doc.data();
+                currentUser = {
+                  phone: phone,
+                  name: data.name || phone,
+                  role: data.role || 'staff'
+                };
                 localStorage.setItem('recipe_current_user', JSON.stringify(currentUser));
                 updateScreenState();
               }
@@ -1347,7 +1503,11 @@
               authErrorMsg.classList.add('visible');
               return;
             }
-            currentUser = { phone, name: users[phone].name || phone };
+            currentUser = {
+              phone: phone,
+              name: users[phone].name || phone,
+              role: users[phone].role || 'staff'
+            };
             localStorage.setItem('recipe_current_user', JSON.stringify(currentUser));
             updateScreenState();
           }
@@ -1374,24 +1534,26 @@
               firebase.initializeApp(config);
             }
             db = firebase.firestore();
-            showStatus('เชื่อมต่อ Cloud Firestore เรียบร้อย (ข้อมูลและประวัติซิงก์ตรงกันทุกอุปกรณ์)', 'success');
+            showStatus('เชื่อมต่อ Cloud Firestore เรียบร้อย (ข้อมูลซิงก์ตรงกันทุกอุปกรณ์)', 'success');
             listenToDatabase();
             listenToLogs();
+            listenToApprovals();
+            listenToUsers();
           } catch (err) {
-            showStatus('เชื่อมต่อ Firebase Cloud ไม่สำเร็จ: ' + err.message + ' (สลับไปใช้ Local Storage ในเครื่อง)', 'error');
+            showStatus('เชื่อมต่อ Firebase ไม่สำเร็จ: ' + err.message + ' (สลับไปใช้ Local Storage ในเครื่อง)', 'error');
             initLocalStorageFallback();
           }
         } else {
-          showStatus('กำลังใช้งานโหมด Local Storage ในเครื่อง (ใส่ค่า Firebase Config ในโค้ดเพื่อให้ทุกเครื่องซิงก์กัน)');
+          showStatus('กำลังใช้งานโหมด Local Storage ในเครื่อง');
           initLocalStorageFallback();
         }
       }
 
       function initLocalStorageFallback() {
         db = null;
-        const local = localStorage.getItem('local_recipe_menus');
-        menus = local ? JSON.parse(local) : [];
+        menus = JSON.parse(localStorage.getItem('local_recipe_menus') || '[]');
         activityLogs = JSON.parse(localStorage.getItem('local_activity_logs') || '[]');
+        pendingApprovals = JSON.parse(localStorage.getItem('local_pending_approvals') || '[]');
         if (menus.length > 0 && !selectedMenuId) {
           selectedMenuId = menus[0].id;
         }
@@ -1403,7 +1565,7 @@
 
       function listenToDatabase() {
         if (!db) return;
-        db.collection('recipes').orderBy('createdAt', 'desc').onSnapshot((snapshot) => {
+        db.collection('recipes').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
           menus = [];
           snapshot.forEach(doc => {
             menus.push({ id: doc.id, ...doc.data() });
@@ -1415,14 +1577,14 @@
             renderMenuList();
             renderMainPanel();
           }
-        }, (err) => {
+        }, err => {
           showStatus('เกิดข้อผิดพลาดในการโหลดข้อมูลเมนู: ' + err.message, 'error');
         });
       }
 
       function listenToLogs() {
         if (!db) return;
-        db.collection('activity_logs').orderBy('timestamp', 'desc').limit(50).onSnapshot((snapshot) => {
+        db.collection('activity_logs').orderBy('timestamp', 'desc').limit(50).onSnapshot(snapshot => {
           activityLogs = [];
           snapshot.forEach(doc => {
             activityLogs.push({ id: doc.id, ...doc.data() });
@@ -1430,16 +1592,48 @@
         });
       }
 
+      function listenToApprovals() {
+        if (!db) return;
+        db.collection('recipe_approvals').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
+          pendingApprovals = [];
+          snapshot.forEach(doc => {
+            pendingApprovals.push({ id: doc.id, ...doc.data() });
+          });
+          updateApprovalBadge();
+        });
+      }
+
+      function listenToUsers() {
+        if (!db) return;
+        db.collection('users').onSnapshot(snapshot => {
+          registeredUsers = [];
+          snapshot.forEach(doc => {
+            registeredUsers.push({ phone: doc.id, ...doc.data() });
+          });
+          // ซิงก์ role ปัจจุบันของผู้ใช้ที่ล็อกอินอยู่
+          if (currentUser) {
+            const me = registeredUsers.find(u => u.phone === currentUser.phone);
+            if (me && me.role !== currentUser.role) {
+              currentUser.role = me.role;
+              localStorage.setItem('recipe_current_user', JSON.stringify(currentUser));
+              renderUserHeader();
+            }
+          }
+        });
+      }
+
       function recordActivity(action, menuName, details = '') {
         const actorName = currentUser ? currentUser.name : 'บุคคลทั่วไป';
         const actorPhone = currentUser ? currentUser.phone : '-';
+        const actorRole = currentUser ? currentUser.role : 'staff';
 
         const logItem = {
-          action: action, // 'create' | 'edit' | 'delete' | 'register'
+          action: action, // 'create' | 'edit' | 'delete' | 'register' | 'request' | 'approve' | 'reject'
           menuName: menuName,
           details: details,
           actorName: actorName,
           actorPhone: actorPhone,
+          actorRole: actorRole,
           timestamp: new Date()
         };
 
@@ -1454,8 +1648,39 @@
         }
       }
 
-      function saveMenuRecord(menuData, menuId = null) {
-        const actorName = currentUser ? currentUser.name : 'บุคคลทั่วไป';
+      // บันทึกคำขอแก้ไขของพนักงาน (Staff Approval Queue)
+      function submitEditRequest(targetMenuId, originalName, updatedData) {
+        const reqData = {
+          menuId: targetMenuId,
+          originalName: originalName,
+          proposedName: updatedData.name,
+          proposedIngredients: updatedData.ingredients,
+          proposedInstructions: updatedData.instructions || '',
+          requestedByName: currentUser.name,
+          requestedByPhone: currentUser.phone,
+          status: 'pending',
+          createdAt: new Date().toISOString()
+        };
+
+        if (db) {
+          return db.collection('recipe_approvals').add({
+            ...reqData,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          }).then(() => {
+            recordActivity('request', originalName, 'ส่งคำขอแก้ไขเมนูรอแอดมินอนุมัติ');
+          });
+        } else {
+          reqData.id = 'req_' + Date.now();
+          pendingApprovals.unshift(reqData);
+          localStorage.setItem('local_pending_approvals', JSON.stringify(pendingApprovals));
+          recordActivity('request', originalName, 'ส่งคำขอแก้ไขเมนูรอแอดมินอนุมัติ');
+          updateApprovalBadge();
+          return Promise.resolve();
+        }
+      }
+
+      function saveMenuRecordDirectly(menuData, menuId = null) {
+        const actorName = currentUser ? currentUser.name : 'แอดมิน';
         const actorPhone = currentUser ? currentUser.phone : '-';
 
         if (db) {
@@ -1468,7 +1693,7 @@
               lastEditedByPhone: actorPhone,
               updatedAt: firebase.firestore.FieldValue.serverTimestamp()
             }).then(() => {
-              recordActivity('edit', menuData.name, 'แก้ไขชื่อเมนูหรือวัตถุดิบ');
+              recordActivity('edit', menuData.name, 'แก้ไขชื่อเมนูหรือวัตถุดิบ (อนุมัติโดยตรง)');
             });
           } else {
             return db.collection('recipes').add({
@@ -1497,7 +1722,7 @@
               };
             }
             selectedMenuId = menuId;
-            recordActivity('edit', menuData.name, 'แก้ไขชื่อเมนูหรือวัตถุดิบ');
+            recordActivity('edit', menuData.name, 'แก้ไขชื่อเมนูหรือวัตถุดิบ (อนุมัติโดยตรง)');
           } else {
             const newMenu = {
               id: 'local_' + Date.now(),
@@ -1520,6 +1745,11 @@
       }
 
       function deleteMenuRecord(menuId, menuName) {
+        if (!isAdmin()) {
+          alert('เฉพาะระดับแอดมินเท่านั้นที่สามารถลบเมนูได้');
+          return;
+        }
+
         if (db) {
           return db.collection('recipes').doc(menuId).delete().then(() => {
             recordActivity('delete', menuName, 'ลบเมนูอาหารออกจากระบบ');
@@ -1676,12 +1906,16 @@
           : null;
         const editedDate = formatDateTime(currentMenu.updatedAt);
 
+        // เช็คคำขอแก้ไขที่ค้างอยู่ของเมนูนี้
+        const hasPending = pendingApprovals.some(p => p.menuId === currentMenu.id && p.status === 'pending');
+
         mainPanel.innerHTML =
           '<div class="card-body">' +
             '<div class="recipe-header">' +
               '<div>' +
                 '<h2 class="recipe-title">' + escapeHtml(currentMenu.name) + '</h2>' +
                 '<span style="font-size: 13px; color: var(--muted);">' + ((currentMenu.ingredients || []).length) + ' รายการวัตถุดิบ</span>' +
+                (hasPending ? '<span class="badge-pending" style="margin-left: 8px;">⏳ มีคำขอแก้ไขรอแอดมินอนุมัติ</span>' : '') +
               '</div>' +
               '<div class="recipe-actions">' +
                 '<button type="button" class="btn btn-accent btn-sm" id="btnViewInstructions">' +
@@ -1691,12 +1925,11 @@
                   '</svg>' +
                   'ดูวิธีทำ' +
                 '</button>' +
-                '<button type="button" class="btn btn-secondary btn-sm" id="btnEditRecipe">แก้ไขเมนู (รวมชื่อ)</button>' +
-                '<button type="button" class="btn btn-danger-ghost" id="btnDeleteRecipe">ลบเมนู</button>' +
+                '<button type="button" class="btn btn-secondary btn-sm" id="btnEditRecipe">' + (isAdmin() ? 'แก้ไขเมนู' : 'ขอแก้ไขเมนู') + '</button>' +
+                (isAdmin() ? '<button type="button" class="btn btn-danger-ghost" id="btnDeleteRecipe">ลบเมนู</button>' : '') +
               '</div>' +
             '</div>' +
 
-            '<!-- แถบประวัติว่าใครเพิ่มหรือแก้ไข -->' +
             '<div class="recipe-meta-box">' +
               '<div class="meta-item">' +
                 '<span>👤 เพิ่มโดย:</span>' +
@@ -1740,11 +1973,14 @@
           openEditForm(currentMenu.id);
         });
 
-        document.getElementById('btnDeleteRecipe').addEventListener('click', function () {
-          if (confirm('คุณต้องการลบเมนู "' + currentMenu.name + '" ใช่หรือไม่? (การกระทำนี้จะถูกบันทึกลงประวัติ)')) {
-            deleteMenuRecord(currentMenu.id, currentMenu.name);
-          }
-        });
+        const btnDel = document.getElementById('btnDeleteRecipe');
+        if (btnDel) {
+          btnDel.addEventListener('click', function () {
+            if (confirm('คุณต้องการลบเมนู "' + currentMenu.name + '" ใช่หรือไม่? (เฉพาะแอดมิน)')) {
+              deleteMenuRecord(currentMenu.id, currentMenu.name);
+            }
+          });
+        }
       }
 
       function updateRowButtons(container) {
@@ -1762,6 +1998,8 @@
           ? menus.find(function (m) { return m.id === editingMenuId; })
           : null;
 
+        const isStaffEditing = editingMenu && !isAdmin();
+
         const initialName = editingMenu ? editingMenu.name : '';
         const initialInstructions = editingMenu && editingMenu.instructions ? editingMenu.instructions : '';
         const initialIngredients = editingMenu && editingMenu.ingredients && editingMenu.ingredients.length > 0
@@ -1770,22 +2008,35 @@
             })
           : [{ name: '', weight: '', quantity: '' }];
 
+        let formHeading = '➕ เพิ่มเมนูอาหารใหม่';
+        let submitBtnText = 'บันทึกเมนูใหม่';
+        if (editingMenu) {
+          if (isAdmin()) {
+            formHeading = '✏️ แก้ไขเมนูอาหาร (สิทธิ์แอดมิน)';
+            submitBtnText = 'บันทึกการแก้ไขทันที';
+          } else {
+            formHeading = '📝 ส่งคำขอแก้ไขเมนู (ต้องรอแอดมินอนุมัติ)';
+            submitBtnText = 'ส่งคำขอแก้ไขไปยังแอดมิน';
+          }
+        }
+
         mainPanel.innerHTML =
           '<div class="card-header">' +
-            '<h2 class="card-title">' + (editingMenu ? '✏️ แก้ไขเมนูอาหาร (สามารถเปลี่ยนชื่อเมนูได้)' : '➕ เพิ่มเมนูอาหารใหม่') + '</h2>' +
+            '<h2 class="card-title">' + formHeading + '</h2>' +
           '</div>' +
           '<div class="card-body">' +
+            (isStaffEditing ? '<div class="status-banner" style="margin-bottom: var(--space-4);">⚠️ <strong>หมายเหตุ:</strong> คุณอยู่ในสิทธิ์พนักงาน การแก้ไขนี้จะถูกส่งไปให้แอดมินตรวจสอบและอนุมัติก่อนแสดงผลจริง</div>' : '') +
             '<form id="recipeForm" novalidate>' +
               '<div class="form-group">' +
                 '<label class="form-label" for="menuNameInput">ชื่อเมนูอาหาร *</label>' +
-                '<input type="text" id="menuNameInput" class="input" placeholder="พิมพ์ชื่อเมนูอาหาร เช่น ข้าวผัดกะเพราไก่, ต้มยำกุ้ง" value="' + escapeHtml(initialName) + '" required>' +
+                '<input type="text" id="menuNameInput" class="input" placeholder="พิมพ์ชื่อเมนูอาหาร" value="' + escapeHtml(initialName) + '" required>' +
                 '<div class="error-msg" id="menuNameError">กรุณาระบุชื่อเมนูอาหาร</div>' +
               '</div>' +
 
               '<div class="form-group">' +
                 '<div class="section-label">' +
                   '<span>รายการวัตถุดิบ น้ำหนัก และปริมาณ</span>' +
-                  '<span class="section-hint">กดปุ่ม ▲ ▼ เพื่อเลื่อนจัดเรียงลำดับวัตถุดิบ</span>' +
+                  '<span class="section-hint">กดปุ่ม ▲ ▼ เพื่อเลื่อนจัดเรียงลำดับ</span>' +
                 '</div>' +
                 '<div class="ing-rows-header">' +
                   '<span>ชื่อวัตถุดิบ</span>' +
@@ -1794,19 +2045,18 @@
                   '<span style="text-align: right;">ลำดับ / ลบ</span>' +
                 '</div>' +
                 '<div class="ing-rows-container" id="ingRowsContainer"></div>' +
-                '<div class="error-msg" id="ingRowsError">กรุณาระบุวัตถุดิบอย่างน้อย 1 รายการ (ต้องใส่ชื่อวัตถุดิบ และน้ำหนักหรือปริมาณ)</div>' +
+                '<div class="error-msg" id="ingRowsError">กรุณาระบุวัตถุดิบอย่างน้อย 1 รายการ</div>' +
                 '<button type="button" class="btn btn-secondary btn-sm" id="btnAddIngredientRow">+ เพิ่มรายการวัตถุดิบ</button>' +
               '</div>' +
 
               '<div class="form-group">' +
                 '<label class="form-label" for="menuInstructionsInput">ขั้นตอนการทำ / สูตรวิธีทำ (ไม่บังคับ)</label>' +
-                '<textarea id="menuInstructionsInput" class="input" rows="5" placeholder="ระบุขั้นตอนการปรุง เช่น:&#10;1. โขลกพริกกับกระเทียมให้พอแหลก&#10;2. ตั้งกระทะผัดเนื้อสัตว์จนสุก...">' + escapeHtml(initialInstructions) + '</textarea>' +
-                '<span style="font-size: 11px; color: var(--muted); display: block; margin-top: 4px;">* วิธีทำจะแสดงในหน้าต่างป๊อปอัปเมื่อกดปุ่ม &quot;ดูวิธีทำ&quot;</span>' +
+                '<textarea id="menuInstructionsInput" class="input" rows="5" placeholder="ระบุขั้นตอนการปรุง...">' + escapeHtml(initialInstructions) + '</textarea>' +
               '</div>' +
 
               '<div class="form-footer">' +
                 '<button type="button" class="btn btn-secondary" id="btnCancelForm">ยกเลิก</button>' +
-                '<button type="submit" class="btn btn-primary">' + (editingMenu ? 'บันทึกการแก้ไข' : 'บันทึกเมนูใหม่') + '</button>' +
+                '<button type="submit" class="btn btn-primary">' + submitBtnText + '</button>' +
               '</div>' +
             '</form>' +
           '</div>';
@@ -1825,8 +2075,8 @@
           row.className = 'ing-row';
           row.innerHTML =
             '<input type="text" class="input ing-name" placeholder="ชื่อวัตถุดิบ" value="' + escapeHtml(item.name) + '">' +
-            '<input type="text" class="input ing-weight" placeholder="น้ำหนัก (เช่น 150 กรัม)" value="' + escapeHtml(item.weight) + '">' +
-            '<input type="text" class="input ing-qty" placeholder="ปริมาณ (เช่น 1 ถ้วย)" value="' + escapeHtml(item.quantity) + '">' +
+            '<input type="text" class="input ing-weight" placeholder="น้ำหนัก" value="' + escapeHtml(item.weight) + '">' +
+            '<input type="text" class="input ing-qty" placeholder="ปริมาณ" value="' + escapeHtml(item.quantity) + '">' +
             '<div class="row-actions-group">' +
               '<button type="button" class="action-icon-btn move-up-btn" title="เลื่อนขึ้น">▲</button>' +
               '<button type="button" class="action-icon-btn move-down-btn" title="เลื่อนลง">▼</button>' +
@@ -1917,48 +2167,272 @@
 
           if (!valid) return;
 
-          saveMenuRecord({
+          const payload = {
             name: menuName,
             ingredients: collectedIngredients,
             instructions: instructions
-          }, editingMenuId).then(function () {
-            viewMode = 'detail';
-            editingMenuId = null;
-            renderMenuList();
-            renderMainPanel();
-          });
+          };
+
+          if (editingMenu && !isAdmin()) {
+            // พนักงานส่งคำขอแก้ไข
+            submitEditRequest(editingMenu.id, editingMenu.name, payload).then(() => {
+              alert('ส่งคำขอแก้ไขเรียบร้อยแล้ว กรุณารอแอดมินตรวจสอบและอนุมัติค่ะ');
+              viewMode = 'detail';
+              editingMenuId = null;
+              renderMenuList();
+              renderMainPanel();
+            });
+          } else {
+            // แอดมินบันทึกโดยตรง หรือ เป็นการเพิ่มเมนูใหม่
+            saveMenuRecordDirectly(payload, editingMenuId).then(() => {
+              viewMode = 'detail';
+              editingMenuId = null;
+              renderMenuList();
+              renderMainPanel();
+            });
+          }
         });
 
         menuNameInput.focus();
       }
 
-      // ----------------- Modal Handlers -----------------
+      // ----------------- Modal: สมาชิก (Admin Users Modal) -----------------
+      function openUsersModal() {
+        if (!isAdmin()) return;
+        renderUsersTable();
+        usersModal.classList.add('open');
+      }
+
+      function renderUsersTable() {
+        if (db) {
+          db.collection('users').get().then(snapshot => {
+            let html = '';
+            snapshot.forEach(doc => {
+              const u = doc.data();
+              const isSelf = currentUser && currentUser.phone === doc.id;
+              html +=
+                '<tr>' +
+                  '<td><strong>' + escapeHtml(u.name || '-') + '</strong>' + (isSelf ? ' <span style="font-size:11px; color:var(--muted);">(คุณ)</span>' : '') + '</td>' +
+                  '<td>' + escapeHtml(doc.id) + '</td>' +
+                  '<td>' +
+                    '<select class="input" style="padding:4px 8px; font-size:12px; width:auto;" onchange="window.handleRoleChange(\'' + doc.id + '\', this.value)" ' + (isSelf ? 'disabled' : '') + '>' +
+                      '<option value="staff" ' + (u.role === 'staff' ? 'selected' : '') + '>พนักงาน (Staff)</option>' +
+                      '<option value="admin" ' + (u.role === 'admin' ? 'selected' : '') + '>แอดมิน (Admin)</option>' +
+                    '</select>' +
+                  '</td>' +
+                  '<td style="text-align:right;">' +
+                    (!isSelf ? '<button type="button" class="btn-danger-ghost btn-sm" onclick="window.handleDeleteUser(\'' + doc.id + '\', \'' + escapeHtml(u.name) + '\')">ลบสมาชิก</button>' : '-') +
+                  '</td>' +
+                '</tr>';
+            });
+            usersTableBody.innerHTML = html;
+          });
+        } else {
+          const users = JSON.parse(localStorage.getItem('local_recipe_users') || '{}');
+          let html = '';
+          Object.keys(users).forEach(phone => {
+            const u = users[phone];
+            const isSelf = currentUser && currentUser.phone === phone;
+            html +=
+              '<tr>' +
+                '<td><strong>' + escapeHtml(u.name || '-') + '</strong>' + (isSelf ? ' (คุณ)' : '') + '</td>' +
+                '<td>' + escapeHtml(phone) + '</td>' +
+                '<td>' +
+                  '<select class="input" style="padding:4px 8px; font-size:12px; width:auto;" onchange="window.handleRoleChange(\'' + phone + '\', this.value)" ' + (isSelf ? 'disabled' : '') + '>' +
+                    '<option value="staff" ' + (u.role === 'staff' ? 'selected' : '') + '>พนักงาน (Staff)</option>' +
+                    '<option value="admin" ' + (u.role === 'admin' ? 'selected' : '') + '>แอดมิน (Admin)</option>' +
+                  '</select>' +
+                '</td>' +
+                '<td style="text-align:right;">' +
+                  (!isSelf ? '<button type="button" class="btn-danger-ghost btn-sm" onclick="window.handleDeleteUser(\'' + phone + '\', \'' + escapeHtml(u.name) + '\')">ลบสมาชิก</button>' : '-') +
+                '</td>' +
+              '</tr>';
+          });
+          usersTableBody.innerHTML = html;
+        }
+      }
+
+      window.handleRoleChange = function (phone, newRole) {
+        if (!confirm(`ต้องการเปลี่ยนบทบาทของเบอร์ ${phone} เป็น [${newRole === 'admin' ? 'แอดมิน' : 'พนักงาน'}] ใช่หรือไม่?`)) {
+          renderUsersTable();
+          return;
+        }
+        if (db) {
+          db.collection('users').doc(phone).update({ role: newRole }).then(() => {
+            recordActivity('edit', 'จัดการสิทธิ์', `เปลี่ยนสิทธิ์ผู้ใช้ ${phone} เป็น ${newRole}`);
+            renderUsersTable();
+          });
+        } else {
+          const users = JSON.parse(localStorage.getItem('local_recipe_users') || '{}');
+          if (users[phone]) {
+            users[phone].role = newRole;
+            localStorage.setItem('local_recipe_users', JSON.stringify(users));
+            recordActivity('edit', 'จัดการสิทธิ์', `เปลี่ยนสิทธิ์ผู้ใช้ ${phone} เป็น ${newRole}`);
+            renderUsersTable();
+          }
+        }
+      };
+
+      window.handleDeleteUser = function (phone, name) {
+        if (!confirm(`คุณต้องการลบสมาชิก "${name}" (${phone}) ออกจากระบบใช่หรือไม่?`)) return;
+        if (db) {
+          db.collection('users').doc(phone).delete().then(() => {
+            recordActivity('delete', 'จัดการสมาชิก', `ลบผู้ใช้ ${name} (${phone})`);
+            renderUsersTable();
+          });
+        } else {
+          const users = JSON.parse(localStorage.getItem('local_recipe_users') || '{}');
+          delete users[phone];
+          localStorage.setItem('local_recipe_users', JSON.stringify(users));
+          recordActivity('delete', 'จัดการสมาชิก', `ลบผู้ใช้ ${name} (${phone})`);
+          renderUsersTable();
+        }
+      };
+
+      btnOpenUsersModal.addEventListener('click', openUsersModal);
+      btnCloseUsersModal.addEventListener('click', () => usersModal.classList.remove('open'));
+      btnDismissUsersModal.addEventListener('click', () => usersModal.classList.remove('open'));
+
+      // ----------------- Modal: รายการรออนุมัติ (Admin Approvals Modal) -----------------
+      function openApprovalsModal() {
+        if (!isAdmin()) return;
+        renderApprovalsList();
+        approvalsModal.classList.add('open');
+      }
+
+      function renderApprovalsList() {
+        const pending = pendingApprovals.filter(p => p.status === 'pending');
+        if (pending.length === 0) {
+          approvalsListContainer.innerHTML = '<p style="text-align:center; color:var(--muted); padding:30px;">ไม่มีคำขอแก้ไขที่รอการอนุมัติในขณะนี้</p>';
+          return;
+        }
+
+        let html = '<div style="display:flex; flex-direction:column; gap:var(--space-3);">';
+        pending.forEach(req => {
+          html +=
+            '<div class="card" style="border:1px solid var(--border); padding:var(--space-4);">' +
+              '<div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">' +
+                '<div>' +
+                  '<h4 style="margin:0; font-size:16px;">เมนูเดิม: ' + escapeHtml(req.originalName) + '</h4>' +
+                  '<span style="font-size:12px; color:var(--muted);">ผู้ขอแก้ไข: <strong>' + escapeHtml(req.requestedByName) + '</strong> (' + escapeHtml(req.requestedByPhone) + ')</span>' +
+                '</div>' +
+                '<span class="badge-pending">รออนุมัติ</span>' +
+              '</div>' +
+              '<div style="background:var(--surface-alt); padding:10px; border-radius:6px; font-size:13px; margin-bottom:12px;">' +
+                '<div><strong>ชื่อที่เสนอเปลี่ยน:</strong> ' + escapeHtml(req.proposedName) + '</div>' +
+                '<div><strong>จำนวนวัตถุดิบ:</strong> ' + (req.proposedIngredients ? req.proposedIngredients.length : 0) + ' รายการ</div>' +
+                (req.proposedInstructions ? '<div><strong>วิธีทำ:</strong> ' + escapeHtml(req.proposedInstructions.substring(0, 60)) + '...</div>' : '') +
+              '</div>' +
+              '<div style="display:flex; justify-content:flex-end; gap:var(--space-2);">' +
+                '<button type="button" class="btn btn-danger-ghost btn-sm" onclick="window.handleRejectRequest(\'' + req.id + '\', \'' + escapeHtml(req.originalName) + '\')">ปฏิเสธคำขอ</button>' +
+                '<button type="button" class="btn btn-primary btn-sm" onclick="window.handleApproveRequest(\'' + req.id + '\')">✓ อนุมัติการแก้ไข</button>' +
+              '</div>' +
+            '</div>';
+        });
+        html += '</div>';
+        approvalsListContainer.innerHTML = html;
+      }
+
+      window.handleApproveRequest = function (reqId) {
+        const req = pendingApprovals.find(p => p.id === reqId);
+        if (!req) return;
+
+        if (confirm(`ยืนยันการอนุมัติการแก้ไขเมนู "${req.proposedName}" ใช่หรือไม่? ข้อมูลจะถูกบันทึกทับเมนูเดิมทันที`)) {
+          const updatePayload = {
+            name: req.proposedName,
+            ingredients: req.proposedIngredients,
+            instructions: req.proposedInstructions
+          };
+
+          if (db) {
+            db.collection('recipes').doc(req.menuId).update({
+              ...updatePayload,
+              lastEditedByName: req.requestedByName,
+              lastEditedByPhone: req.requestedByPhone,
+              updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(() => {
+              db.collection('recipe_approvals').doc(reqId).update({ status: 'approved' });
+              recordActivity('approve', req.proposedName, `อนุมัติคำขอแก้ไขจากคุณ ${req.requestedByName}`);
+              renderApprovalsList();
+              updateApprovalBadge();
+            });
+          } else {
+            const idx = menus.findIndex(m => m.id === req.menuId);
+            if (idx !== -1) {
+              menus[idx] = {
+                ...menus[idx],
+                ...updatePayload,
+                lastEditedByName: req.requestedByName,
+                lastEditedByPhone: req.requestedByPhone,
+                updatedAt: new Date().toISOString()
+              };
+              localStorage.setItem('local_recipe_menus', JSON.stringify(menus));
+            }
+            req.status = 'approved';
+            localStorage.setItem('local_pending_approvals', JSON.stringify(pendingApprovals));
+            recordActivity('approve', req.proposedName, `อนุมัติคำขอแก้ไขจากคุณ ${req.requestedByName}`);
+            renderApprovalsList();
+            updateApprovalBadge();
+            renderMenuList();
+            renderMainPanel();
+          }
+        }
+      };
+
+      window.handleRejectRequest = function (reqId, menuName) {
+        if (!confirm(`ต้องการปฏิเสธคำขอแก้ไขเมนู "${menuName}" ใช่หรือไม่?`)) return;
+        if (db) {
+          db.collection('recipe_approvals').doc(reqId).update({ status: 'rejected' }).then(() => {
+            recordActivity('reject', menuName, 'แอดมินปฏิเสธคำขอแก้ไข');
+            renderApprovalsList();
+            updateApprovalBadge();
+          });
+        } else {
+          const req = pendingApprovals.find(p => p.id === reqId);
+          if (req) {
+            req.status = 'rejected';
+            localStorage.setItem('local_pending_approvals', JSON.stringify(pendingApprovals));
+            recordActivity('reject', menuName, 'แอดมินปฏิเสธคำขอแก้ไข');
+            renderApprovalsList();
+            updateApprovalBadge();
+          }
+        }
+      };
+
+      btnOpenApprovals.addEventListener('click', openApprovalsModal);
+      btnCloseApprovalsModal.addEventListener('click', () => approvalsModal.classList.remove('open'));
+      btnDismissApprovalsModal.addEventListener('click', () => approvalsModal.classList.remove('open'));
+
+      // ----------------- Modal: วิธีทำอาหาร -----------------
       function openInstructionsModal(menu) {
         instructionsMenuName.textContent = 'เมนู: ' + menu.name;
         if (menu.instructions && menu.instructions.trim()) {
           instructionsModalContent.textContent = menu.instructions.trim();
         } else {
-          instructionsModalContent.innerHTML = '<span style="color: var(--muted); font-style: italic;">ยังไม่ได้ระบุขั้นตอนวิธีทำไว้ สามารถกดปุ่ม "แก้ไขเมนู" เพื่อเพิ่มวิธีทำได้ค่ะ</span>';
+          instructionsModalContent.innerHTML = '<span style="color: var(--muted); font-style: italic;">ยังไม่ได้ระบุขั้นตอนวิธีทำไว้</span>';
         }
         instructionsModal.classList.add('open');
       }
 
-      function closeInstructionsModal() {
-        instructionsModal.classList.remove('open');
-      }
+      btnCloseInstructionsModal.addEventListener('click', () => instructionsModal.classList.remove('open'));
+      btnDismissInstructionsModal.addEventListener('click', () => instructionsModal.classList.remove('open'));
 
-      btnCloseInstructionsModal.addEventListener('click', closeInstructionsModal);
-      btnDismissInstructionsModal.addEventListener('click', closeInstructionsModal);
-
-      // Activity Logs Modal
+      // ----------------- Modal: ประวัติกิจกรรม -----------------
       function openLogsModal() {
         if (activityLogs.length === 0) {
           logsContainer.innerHTML = '<p style="text-align:center; color:var(--muted); padding:20px;">ยังไม่มีประวัติกิจกรรมในระบบ</p>';
         } else {
           let listHtml = '<ul class="log-list">';
           activityLogs.forEach(log => {
-            const actionClass = log.action === 'create' ? 'create' : (log.action === 'edit' ? 'edit' : (log.action === 'delete' ? 'delete' : 'register'));
-            const actionText = log.action === 'create' ? 'เพิ่มเมนู' : (log.action === 'edit' ? 'แก้ไข' : (log.action === 'delete' ? 'ลบเมนู' : 'สมัครสมาชิก'));
+            const actionClass = log.action || 'create';
+            let actionText = 'กิจกรรม';
+            if (log.action === 'create') actionText = 'เพิ่มเมนู';
+            else if (log.action === 'edit') actionText = 'แก้ไข';
+            else if (log.action === 'delete') actionText = 'ลบเมนู';
+            else if (log.action === 'register') actionText = 'สมาชิก';
+            else if (log.action === 'request') actionText = 'ขอแก้ไข';
+            else if (log.action === 'approve') actionText = 'อนุมัติ';
+            else if (log.action === 'reject') actionText = 'ปฏิเสธ';
 
             listHtml +=
               '<li class="log-item">' +
@@ -1966,7 +2440,8 @@
                 '<div class="log-content">' +
                   '<div><strong>' + escapeHtml(log.menuName || '') + '</strong>: ' + escapeHtml(log.details || '') + '</div>' +
                   '<div class="log-meta">' +
-                    'โดย: <strong>' + escapeHtml(log.actorName || 'บุคคลทั่วไป') + '</strong> (เบอร์โทร: ' + escapeHtml(log.actorPhone || '-') + ') ' +
+                    'โดย: <strong>' + escapeHtml(log.actorName || 'บุคคลทั่วไป') + '</strong> ' +
+                    '[' + (log.actorRole === 'admin' ? 'แอดมิน' : 'พนักงาน') + '] ' +
                     '• เวลา: ' + formatDateTime(log.timestamp) +
                   '</div>' +
                 '</div>' +
@@ -1978,15 +2453,11 @@
         logsModal.classList.add('open');
       }
 
-      function closeLogsModal() {
-        logsModal.classList.remove('open');
-      }
-
       btnOpenLogs.addEventListener('click', openLogsModal);
-      btnCloseLogsModal.addEventListener('click', closeLogsModal);
-      btnDismissLogsModal.addEventListener('click', closeLogsModal);
+      btnCloseLogsModal.addEventListener('click', () => logsModal.classList.remove('open'));
+      btnDismissLogsModal.addEventListener('click', () => logsModal.classList.remove('open'));
 
-      // Config Modal Handlers
+      // ----------------- Modal: ตั้งค่า Firebase -----------------
       function openConfigModal() {
         const current = getEffectiveConfig();
         document.getElementById('cfgApiKey').value = current.apiKey || '';
@@ -1998,13 +2469,9 @@
         configModal.classList.add('open');
       }
 
-      function closeConfigModal() {
-        configModal.classList.remove('open');
-      }
-
       btnConfig.addEventListener('click', openConfigModal);
-      btnCloseModal.addEventListener('click', closeConfigModal);
-      btnCancelModal.addEventListener('click', closeConfigModal);
+      btnCloseModal.addEventListener('click', () => configModal.classList.remove('open'));
+      btnCancelModal.addEventListener('click', () => configModal.classList.remove('open'));
 
       btnSaveConfig.addEventListener('click', function () {
         const newConfig = {
@@ -2022,14 +2489,14 @@
         }
 
         localStorage.setItem('recipe_firebase_config', JSON.stringify(newConfig));
-        closeConfigModal();
+        configModal.classList.remove('open');
         location.reload();
       });
 
       btnResetConfig.addEventListener('click', function () {
-        if (confirm('คุณต้องการรีเซ็ตการเชื่อมต่อและกลับไปใช้ Local Storage ในเครื่องหรือไม่?')) {
+        if (confirm('คุณต้องการรีเซ็ตการเชื่อมต่อและกลับไปใช้ Local Storage หรือไม่?')) {
           localStorage.removeItem('recipe_firebase_config');
-          closeConfigModal();
+          configModal.classList.remove('open');
           location.reload();
         }
       });
@@ -2051,7 +2518,7 @@
 
       btnAddMenuHeader.addEventListener('click', openCreateForm);
 
-      // Start App
+      // เริ่มต้นระบบ
       initStorage();
       loadCurrentUser();
     })();
