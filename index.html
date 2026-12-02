@@ -26,8 +26,11 @@
       --brand-soft: #fdf3ef;
       --brand-ink: #ffffff;
       --accent: #2d6a4f;
+      --accent-soft: #eaf4ef;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
+      --info: #2563eb;
+      --info-soft: #eff6ff;
       --radius: 12px;
       --radius-sm: 8px;
       --shadow: 0 1px 3px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.04);
@@ -52,21 +55,120 @@
       background: var(--bg);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
 
-    /* Header */
+    /* Views visibility */
+    .view-screen {
+      display: none;
+    }
+    .view-screen.active {
+      display: block;
+    }
+
+    /* ---------------- หน้าแรก: จอเข้าสู่ระบบ / สมัครสมาชิก ---------------- */
+    .auth-page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-5);
+      background: linear-gradient(180deg, #fdfbf7 0%, #f4f0e8 100%);
+    }
+
+    .auth-brand-header {
+      text-align: center;
+      margin-bottom: var(--space-5);
+    }
+
+    .auth-brand-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-2);
+      box-shadow: 0 4px 12px rgba(200, 90, 50, 0.12);
+    }
+
+    .auth-brand-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .auth-brand-subtitle {
+      margin: 4px 0 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .auth-tab-btn {
+      flex: 1;
+      padding: 13px var(--space-4);
+      background: transparent;
+      border: none;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+      border-bottom: 2px solid transparent;
+    }
+
+    .auth-tab-btn.active {
+      color: var(--brand);
+      background: var(--surface);
+      border-bottom-color: var(--brand);
+    }
+
+    .auth-card-body {
+      padding: var(--space-6);
+    }
+
+    .auth-hint {
+      margin-top: var(--space-4);
+      font-size: 12px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* ---------------- หน้าหลัก: ระบบจัดการสูตรอาหาร ---------------- */
     .app-header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
 
     .header-inner {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: var(--space-4) var(--space-6);
+      padding: var(--space-3) var(--space-6);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -81,8 +183,8 @@
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       background: var(--brand-soft);
       color: var(--brand);
@@ -94,14 +196,14 @@
 
     .app-title {
       margin: 0;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
       letter-spacing: -0.01em;
     }
 
     .app-subtitle {
       margin: 0;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
     }
 
@@ -109,20 +211,44 @@
       display: flex;
       align-items: center;
       gap: var(--space-2);
+      flex-wrap: wrap;
     }
 
-    /* Container & Layout */
+    .user-profile-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      background: var(--surface-alt);
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      background: var(--brand);
+      color: #fff;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
     .container {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: var(--space-6);
+      padding: var(--space-5) var(--space-6);
     }
 
     .status-banner {
       background: #eff6ff;
       border: 1px solid #bfdbfe;
       color: #1e40af;
-      padding: 10px 16px;
+      padding: 9px 14px;
       border-radius: var(--radius-sm);
       margin-bottom: var(--space-4);
       display: flex;
@@ -150,7 +276,7 @@
       align-items: start;
     }
 
-    @media (min-width: 820px) {
+    @media (min-width: 860px) {
       .workspace {
         grid-template-columns: 340px 1fr;
       }
@@ -225,16 +351,12 @@
       justify-content: center;
     }
 
-    .search-clear-btn:hover {
-      color: var(--ink);
-    }
-
     /* Buttons */
     .btn {
       font: inherit;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
-      padding: 9px 16px;
+      padding: 8px 14px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       cursor: pointer;
@@ -292,7 +414,11 @@
 
     .btn-sm {
       padding: 6px 12px;
-      font-size: 13px;
+      font-size: 12px;
+    }
+
+    .btn-block {
+      width: 100%;
     }
 
     /* Menu List */
@@ -303,7 +429,7 @@
       display: flex;
       flex-direction: column;
       gap: var(--space-1);
-      max-height: calc(100vh - 280px);
+      max-height: calc(100vh - 290px);
       overflow-y: auto;
     }
 
@@ -328,11 +454,6 @@
       background: var(--surface-alt);
     }
 
-    .menu-item-btn:focus-visible {
-      outline: 2px solid var(--brand);
-      outline-offset: -2px;
-    }
-
     .menu-item-btn.active {
       background: var(--brand-soft);
       border-color: #f3d2c5;
@@ -341,21 +462,36 @@
     }
 
     .menu-item-name {
-      font-size: 15px;
+      font-size: 14px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .menu-item-arrow {
+    /* Meta Info / History Tag */
+    .recipe-meta-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      margin-bottom: var(--space-4);
+      font-size: 12px;
       color: var(--muted);
-      flex-shrink: 0;
-      opacity: 0.6;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      align-items: center;
     }
 
-    .menu-item-btn.active .menu-item-arrow {
-      color: var(--brand);
-      opacity: 1;
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-user-tag {
+      font-weight: 600;
+      color: var(--ink);
     }
 
     /* Empty States */
@@ -379,14 +515,14 @@
 
     .empty-title {
       margin: 0 0 var(--space-1) 0;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--ink);
     }
 
     .empty-desc {
       margin: 0 0 var(--space-4) 0;
-      font-size: 14px;
+      font-size: 13px;
       color: var(--muted);
     }
 
@@ -396,15 +532,15 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: var(--space-4);
-      padding-bottom: var(--space-4);
+      padding-bottom: var(--space-3);
       border-bottom: 1px solid var(--border);
-      margin-bottom: var(--space-5);
+      margin-bottom: var(--space-3);
       flex-wrap: wrap;
     }
 
     .recipe-title {
       margin: 0;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       color: var(--ink);
     }
@@ -417,7 +553,7 @@
     }
 
     .section-label {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       margin: 0 0 var(--space-3) 0;
       color: var(--ink);
@@ -442,12 +578,12 @@
     .ingredient-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .ingredient-table th,
     .ingredient-table td {
-      padding: 12px 16px;
+      padding: 10px 14px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
@@ -474,20 +610,20 @@
     }
 
     .ingredient-table .order-col {
-      width: 48px;
+      width: 44px;
       text-align: center;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11px;
     }
 
     /* Forms */
     .form-group {
-      margin-bottom: var(--space-5);
+      margin-bottom: var(--space-4);
     }
 
     .form-label {
       display: block;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       margin-bottom: var(--space-2);
       color: var(--ink);
@@ -496,7 +632,7 @@
     .input {
       width: 100%;
       font: inherit;
-      font-size: 14px;
+      font-size: 13px;
       padding: 9px 12px;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -517,13 +653,13 @@
 
     textarea.input {
       resize: vertical;
-      min-height: 100px;
+      min-height: 90px;
       line-height: 1.6;
     }
 
     .error-msg {
       color: var(--danger);
-      font-size: 13px;
+      font-size: 12px;
       margin-top: var(--space-2);
       display: none;
     }
@@ -534,10 +670,10 @@
 
     .ing-rows-header {
       display: none;
-      grid-template-columns: 1fr 140px 140px 100px;
+      grid-template-columns: 1fr 140px 140px 95px;
       gap: var(--space-2);
       padding-bottom: var(--space-2);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--muted);
     }
@@ -551,8 +687,8 @@
     .ing-rows-container {
       display: flex;
       flex-direction: column;
-      gap: var(--space-3);
-      margin-bottom: var(--space-4);
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
     }
 
     .ing-row {
@@ -564,12 +700,11 @@
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       align-items: center;
-      transition: background-color 0.15s ease;
     }
 
     @media (min-width: 640px) {
       .ing-row {
-        grid-template-columns: 1fr 140px 140px 100px;
+        grid-template-columns: 1fr 140px 140px 95px;
         padding: 0;
         background: transparent;
         border: none;
@@ -593,16 +728,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 32px;
-      height: 38px;
-      font-size: 12px;
+      width: 30px;
+      height: 36px;
+      font-size: 11px;
       padding: 0;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.15s ease;
     }
 
     .action-icon-btn:hover:not(:disabled) {
       background: var(--surface-alt);
-      border-color: #cbd5e1;
     }
 
     .action-icon-btn:disabled {
@@ -626,7 +760,7 @@
       gap: var(--space-3);
       padding-top: var(--space-4);
       border-top: 1px solid var(--border);
-      margin-top: var(--space-5);
+      margin-top: var(--space-4);
     }
 
     /* Modal Styling */
@@ -655,17 +789,17 @@
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
       border: 1px solid var(--border);
       width: 100%;
-      max-width: 540px;
+      max-width: 500px;
       max-height: 90vh;
       overflow-y: auto;
     }
 
     .modal-card-lg {
-      max-width: 620px;
+      max-width: 660px;
     }
 
     .modal-header {
-      padding: var(--space-4) var(--space-5);
+      padding: var(--space-3) var(--space-5);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -674,7 +808,7 @@
 
     .modal-title {
       margin: 0;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
     }
 
@@ -683,7 +817,7 @@
     }
 
     .modal-footer {
-      padding: var(--space-4) var(--space-5);
+      padding: var(--space-3) var(--space-5);
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -692,94 +826,193 @@
       background: var(--surface-alt);
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
+    /* Activity Log List */
+    .log-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+
+    .log-item {
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
       gap: var(--space-3);
     }
 
-    .instructions-text-box {
-      white-space: pre-wrap;
-      font-size: 14px;
-      line-height: 1.7;
-      color: var(--ink);
-      background: var(--surface-alt);
-      padding: var(--space-4);
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      max-height: 55vh;
-      overflow-y: auto;
+    .log-tag {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .log-tag.create {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .log-tag.edit {
+      background: var(--info-soft);
+      color: var(--info);
+    }
+
+    .log-tag.delete {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .log-tag.register {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .log-content {
+      flex: 1;
+    }
+
+    .log-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
     }
   </style>
 </head>
 <body>
 
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="brand-group">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
-            <path d="M7 2v20"></path>
-            <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
-          </svg>
-        </div>
-        <div>
-          <h1 class="app-title">สูตรอาหารและการใช้วัตถุดิบ</h1>
-          <p class="app-subtitle">จัดการเมนู ค้นหา จัดเรียงวัตถุดิบ พร้อมป๊อปอัปวิธีทำ (Cloud Real-time)</p>
-        </div>
+  <!-- ================= SCREEN 1: หน้าแรก (เข้าสู่ระบบ / สมัครสมาชิก) ================= -->
+  <section id="authScreen" class="view-screen auth-page-wrapper active">
+    <div class="auth-brand-header">
+      <div class="auth-brand-icon" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+          <path d="M7 2v20"></path>
+          <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+        </svg>
       </div>
-      <div class="header-actions">
-        <button type="button" class="btn btn-secondary btn-sm" id="btnConfig">ตั้งค่า Firebase</button>
-        <button type="button" class="btn btn-primary" id="btnAddMenuHeader">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-          </svg>
-          เพิ่มเมนูใหม่
-        </button>
+      <h1 class="auth-brand-title">สูตรอาหารและการใช้วัตถุดิบ</h1>
+      <p class="auth-brand-subtitle">กรุณาเข้าสู่ระบบหรือสมัครสมาชิกเพื่อเริ่มต้นใช้งาน</p>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="tabAuthLogin">เข้าสู่ระบบ</button>
+        <button type="button" class="auth-tab-btn" id="tabAuthRegister">สมัครสมาชิกใหม่</button>
+      </div>
+
+      <div class="auth-card-body">
+        <form id="landingAuthForm" novalidate>
+          <div class="form-group" id="groupDisplayName" style="display: none;">
+            <label class="form-label" for="authDisplayName">ชื่อผู้ใช้งาน / ชื่อเชฟ *</label>
+            <input type="text" id="authDisplayName" class="input" placeholder="เช่น เชฟต้น หรือ นพรัตน์">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="authPhone">เบอร์โทรศัพท์ (9-10 หลัก) *</label>
+            <input type="tel" id="authPhone" class="input" placeholder="เช่น 0812345678" maxlength="10" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="authPassword">รหัสผ่าน *</label>
+            <input type="password" id="authPassword" class="input" placeholder="กำหนดรหัสผ่านอย่างน้อย 4 ตัวอักษร" required>
+          </div>
+
+          <div class="error-msg" id="authErrorMsg"></div>
+
+          <div style="margin-top: var(--space-5);">
+            <button type="submit" class="btn btn-primary btn-block" id="btnSubmitAuth">เข้าสู่ระบบ</button>
+          </div>
+        </form>
+
+        <p class="auth-hint">
+          * ข้อมูลชื่อและเบอร์โทรจะนำไปบันทึกประวัติการสร้างและแก้ไขสูตรอาหารโดยอัตโนมัติ
+        </p>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main class="container">
-    <div id="statusBanner" class="status-banner" style="display:none;"></div>
-
-    <div class="workspace">
-      <!-- คอลัมน์ซ้าย: รายการเมนูอาหาร + กล่องค้นหา -->
-      <section class="card" aria-labelledby="menuListHeading">
-        <div class="card-header">
-          <h2 class="card-title" id="menuListHeading">รายการเมนูอาหาร</h2>
-          <span id="menuCountBadge" style="font-size: 12px; color: var(--muted); font-weight: 500;">0 เมนู</span>
-        </div>
-        <div class="search-box-wrapper">
-          <div class="search-input-inner">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  <!-- ================= SCREEN 2: หน้าหลัก (ระบบจัดการสูตรอาหาร) ================= -->
+  <section id="appScreen" class="view-screen">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+              <path d="M7 2v20"></path>
+              <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
             </svg>
-            <input type="search" id="menuSearchInput" class="input search-input" placeholder="พิมพ์ค้นหาชื่อเมนูอาหาร..." aria-label="พิมพ์ค้นหาชื่อเมนูอาหาร">
-            <button type="button" id="btnClearSearch" class="search-clear-btn" title="ล้างคำค้นหา" aria-label="ล้างคำค้นหา">✕</button>
+          </div>
+          <div>
+            <h2 class="app-title">สูตรอาหารและการใช้วัตถุดิบ</h2>
+            <p class="app-subtitle">จัดการเมนูอาหาร・ปริมาณวัตถุดิบ・Cloud Sync เรียลไทม์</p>
           </div>
         </div>
-        <div id="menuListContainer"></div>
-      </section>
+        <div class="header-actions">
+          <div id="userHeaderArea"></div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnOpenLogs">📜 ประวัติกิจกรรม</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnConfig">ตั้งค่า Firebase</button>
+          <button type="button" class="btn btn-primary" id="btnAddMenuHeader">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            เพิ่มเมนูใหม่
+          </button>
+        </div>
+      </div>
+    </header>
 
-      <!-- คอลัมน์ขวา: รายละเอียดวัตถุดิบ หรือ ฟอร์มจัดการ -->
-      <section class="card" id="mainPanel" aria-live="polite"></section>
-    </div>
-  </main>
+    <main class="container">
+      <div id="statusBanner" class="status-banner" style="display:none;"></div>
 
-  <!-- Modal สำหรับแสดงวิธีทำ / ขั้นตอนการทำอาหาร (ป๊อปอัปเมื่อกดปุ่มดูวิธีทำ) -->
-  <div class="modal-backdrop" id="instructionsModal" role="dialog" aria-modal="true" aria-labelledby="instructionsModalTitle">
+      <div class="workspace">
+        <!-- คอลัมน์ซ้าย: รายการเมนูอาหาร + กล่องค้นหา -->
+        <section class="card" aria-labelledby="menuListHeading">
+          <div class="card-header">
+            <h3 class="card-title" id="menuListHeading">รายการเมนูอาหาร</h3>
+            <span id="menuCountBadge" style="font-size: 12px; color: var(--muted); font-weight: 500;">0 เมนู</span>
+          </div>
+          <div class="search-box-wrapper">
+            <div class="search-input-inner">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="menuSearchInput" class="input search-input" placeholder="พิมพ์ค้นหาชื่อเมนูหรือวัตถุดิบ..." aria-label="พิมพ์ค้นหาชื่อเมนู">
+              <button type="button" id="btnClearSearch" class="search-clear-btn" title="ล้างคำค้นหา" aria-label="ล้างคำค้นหา">✕</button>
+            </div>
+          </div>
+          <div id="menuListContainer"></div>
+        </section>
+
+        <!-- คอลัมน์ขวา: รายละเอียด หรือ ฟอร์มแก้ไข -->
+        <section class="card" id="mainPanel" aria-live="polite"></section>
+      </div>
+    </main>
+  </section>
+
+  <!-- Modal วิธีทำอาหาร (Popup Instructions) -->
+  <div class="modal-backdrop" id="instructionsModal" role="dialog" aria-modal="true">
     <div class="modal-card modal-card-lg">
       <div class="modal-header">
-        <h3 class="modal-title" id="instructionsModalTitle">📖 วิธีทำอาหาร</h3>
-        <button type="button" class="btn-danger-ghost" id="btnCloseInstructionsModal" title="ปิดหน้าต่าง">✕</button>
+        <h3 class="modal-title">📖 วิธีทำอาหาร</h3>
+        <button type="button" class="btn-danger-ghost" id="btnCloseInstructionsModal">✕</button>
       </div>
       <div class="modal-body">
         <p id="instructionsMenuName" style="font-weight: 600; font-size: 15px; margin: 0 0 var(--space-3) 0; color: var(--brand);"></p>
-        <div id="instructionsModalContent" class="instructions-text-box"></div>
+        <div id="instructionsModalContent" style="white-space: pre-wrap; font-size: 14px; line-height: 1.7; color: var(--ink); background: var(--surface-alt); padding: var(--space-4); border-radius: var(--radius-sm); border: 1px solid var(--border); max-height: 55vh; overflow-y: auto;"></div>
       </div>
       <div class="modal-footer" style="justify-content: flex-end;">
         <button type="button" class="btn btn-secondary btn-sm" id="btnDismissInstructionsModal">ปิดหน้าต่าง</button>
@@ -787,46 +1020,62 @@
     </div>
   </div>
 
-  <!-- Modal สำหรับตั้งค่า Firebase API แยกช่องกรอก -->
-  <div class="modal-backdrop" id="configModal" role="dialog" aria-modal="true" aria-labelledby="configModalTitle">
-    <div class="modal-card">
+  <!-- Modal บันทึกประวัติกิจกรรม (Audit Log Modal) -->
+  <div class="modal-backdrop" id="logsModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-lg">
       <div class="modal-header">
-        <h3 class="modal-title" id="configModalTitle">ตั้งค่าการเชื่อมต่อ Firebase</h3>
-        <button type="button" class="btn-danger-ghost" id="btnCloseModal" title="ปิดหน้าต่าง">✕</button>
+        <h3 class="modal-title">📜 ประวัติกิจกรรม (เพิ่ม / แก้ไข / ลบเมนู)</h3>
+        <button type="button" class="btn-danger-ghost" id="btnCloseLogsModal">✕</button>
       </div>
       <div class="modal-body">
-        <p style="margin: 0 0 var(--space-4) 0; font-size: 13px; color: var(--muted);">
-          กรอกข้อมูล Firebase Configuration ที่ได้รับจากเมนู <strong>Project settings &gt; General &gt; Your apps</strong> บน Firebase Console
+        <p style="font-size: 13px; color: var(--muted); margin: 0 0 var(--space-3) 0;">
+          บันทึกตรวจสอบย้อนหลังแบบเรียลไทม์ เพื่อดูว่าใครเป็นผู้ปรับปรุงหรือจัดการเมนูอาหารในระบบ
         </p>
-        <div class="form-grid">
+        <div id="logsContainer"></div>
+      </div>
+      <div class="modal-footer" style="justify-content: flex-end;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnDismissLogsModal">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal ตั้งค่า Firebase แยกช่อง -->
+  <div class="modal-backdrop" id="configModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">ตั้งค่าการเชื่อมต่อ Firebase</h3>
+        <button type="button" class="btn-danger-ghost" id="btnCloseModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display: grid; gap: var(--space-3);">
           <div>
-            <label class="form-label" style="font-size: 13px;" for="cfgApiKey">API Key</label>
+            <label class="form-label" style="font-size: 12px;" for="cfgApiKey">API Key</label>
             <input type="text" id="cfgApiKey" class="input" placeholder="AIzaSy...">
           </div>
           <div>
-            <label class="form-label" style="font-size: 13px;" for="cfgAuthDomain">Auth Domain</label>
+            <label class="form-label" style="font-size: 12px;" for="cfgAuthDomain">Auth Domain</label>
             <input type="text" id="cfgAuthDomain" class="input" placeholder="project-id.firebaseapp.com">
           </div>
           <div>
-            <label class="form-label" style="font-size: 13px;" for="cfgProjectId">Project ID *</label>
+            <label class="form-label" style="font-size: 12px;" for="cfgProjectId">Project ID *</label>
             <input type="text" id="cfgProjectId" class="input" placeholder="project-id">
           </div>
           <div>
-            <label class="form-label" style="font-size: 13px;" for="cfgStorageBucket">Storage Bucket</label>
+            <label class="form-label" style="font-size: 12px;" for="cfgStorageBucket">Storage Bucket</label>
             <input type="text" id="cfgStorageBucket" class="input" placeholder="project-id.appspot.com">
           </div>
           <div>
-            <label class="form-label" style="font-size: 13px;" for="cfgMessagingSenderId">Messaging Sender ID</label>
+            <label class="form-label" style="font-size: 12px;" for="cfgMessagingSenderId">Messaging Sender ID</label>
             <input type="text" id="cfgMessagingSenderId" class="input" placeholder="1234567890">
           </div>
           <div>
-            <label class="form-label" style="font-size: 13px;" for="cfgAppId">App ID</label>
+            <label class="form-label" style="font-size: 12px;" for="cfgAppId">App ID</label>
             <input type="text" id="cfgAppId" class="input" placeholder="1:1234567890:web:abcd1234">
           </div>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-danger-ghost btn-sm" id="btnResetConfig">รีเซ็ตเป็น Local Storage</button>
+        <button type="button" class="btn btn-danger-ghost btn-sm" id="btnResetConfig">รีเซ็ตใช้ Local Storage</button>
         <div style="display: flex; gap: var(--space-2);">
           <button type="button" class="btn btn-secondary btn-sm" id="btnCancelModal">ยกเลิก</button>
           <button type="button" class="btn btn-primary btn-sm" id="btnSaveConfig">บันทึกและเชื่อมต่อ</button>
@@ -839,54 +1088,71 @@
     (function () {
       /**
        * ค่าคอนฟิกกลางจาก Firebase Console:
-       * ใส่ค่าจริงที่นี่ก่อน Deploy ขึ้น Firebase Hosting เพื่อให้ทุกเครื่องที่เปิดลิงก์เห็นข้อมูลตรงกันทันที!
+       * นำค่าจริงมาใส่ที่นี่ก่อน Deploy ขึ้น Firebase Hosting เพื่อให้ทุกเครื่องซิงก์ข้อมูลตรงกัน
        */
       const BUILTIN_FIREBASE_CONFIG = {
-        apiKey: "AIzaSyAEwHZcOt1JLgUL2m-K1R9rggCxeiMHV_c",             // เช่น ""
-        authDomain: "recipes-9bf8c.firebaseapp.com",         // เช่น "my-recipes.firebaseapp.com"
-        projectId: "recipes-9bf8c",          // เช่น "my-recipes"
-        storageBucket: "recipes-9bf8c.firebasestorage.app",      // เช่น "my-recipes.appspot.com"
-        messagingSenderId: "906965866428",  // เช่น "1234567890"
-        appId: "1:906965866428:web:f3d0d43ba3159bd925bdb9"               // เช่น "1:1234567890:web:abcdef"
+        apiKey: "",             // เช่น "AIzaSy..."
+        authDomain: "",         // เช่น "my-recipes.firebaseapp.com"
+        projectId: "",          // เช่น "my-recipes"
+        storageBucket: "",      // เช่น "my-recipes.appspot.com"
+        messagingSenderId: "",  // เช่น "1234567890"
+        appId: ""               // เช่น "1:1234567890:web:abcdef"
       };
 
       let db = null;
       let menus = [];
+      let activityLogs = [];
+      let currentUser = null; // { phone, name }
       let selectedMenuId = null;
       let viewMode = 'detail'; // 'detail' | 'form'
       let editingMenuId = null;
       let searchQuery = '';
+      let authMode = 'login'; // 'login' | 'register'
 
+      // Screens
+      const authScreen = document.getElementById('authScreen');
+      const appScreen = document.getElementById('appScreen');
+
+      // Auth elements on Landing Screen
+      const tabAuthLogin = document.getElementById('tabAuthLogin');
+      const tabAuthRegister = document.getElementById('tabAuthRegister');
+      const landingAuthForm = document.getElementById('landingAuthForm');
+      const groupDisplayName = document.getElementById('groupDisplayName');
+      const authDisplayName = document.getElementById('authDisplayName');
+      const authPhone = document.getElementById('authPhone');
+      const authPassword = document.getElementById('authPassword');
+      const authErrorMsg = document.getElementById('authErrorMsg');
+      const btnSubmitAuth = document.getElementById('btnSubmitAuth');
+
+      // App DOM Elements
       const menuListContainer = document.getElementById('menuListContainer');
       const mainPanel = document.getElementById('mainPanel');
       const btnAddMenuHeader = document.getElementById('btnAddMenuHeader');
       const btnConfig = document.getElementById('btnConfig');
+      const btnOpenLogs = document.getElementById('btnOpenLogs');
       const statusBanner = document.getElementById('statusBanner');
       const menuSearchInput = document.getElementById('menuSearchInput');
       const btnClearSearch = document.getElementById('btnClearSearch');
       const menuCountBadge = document.getElementById('menuCountBadge');
+      const userHeaderArea = document.getElementById('userHeaderArea');
 
-      // Modal Config Elements
+      // Modals
+      const instructionsModal = document.getElementById('instructionsModal');
+      const instructionsMenuName = document.getElementById('instructionsMenuName');
+      const instructionsModalContent = document.getElementById('instructionsModalContent');
+      const btnCloseInstructionsModal = document.getElementById('btnCloseInstructionsModal');
+      const btnDismissInstructionsModal = document.getElementById('btnDismissInstructionsModal');
+
+      const logsModal = document.getElementById('logsModal');
+      const logsContainer = document.getElementById('logsContainer');
+      const btnCloseLogsModal = document.getElementById('btnCloseLogsModal');
+      const btnDismissLogsModal = document.getElementById('btnDismissLogsModal');
+
       const configModal = document.getElementById('configModal');
       const btnCloseModal = document.getElementById('btnCloseModal');
       const btnCancelModal = document.getElementById('btnCancelModal');
       const btnSaveConfig = document.getElementById('btnSaveConfig');
       const btnResetConfig = document.getElementById('btnResetConfig');
-
-      const cfgApiKey = document.getElementById('cfgApiKey');
-      const cfgAuthDomain = document.getElementById('cfgAuthDomain');
-      const cfgProjectId = document.getElementById('cfgProjectId');
-      const cfgStorageBucket = document.getElementById('cfgStorageBucket');
-      const cfgMessagingSenderId = document.getElementById('cfgMessagingSenderId');
-      const cfgAppId = document.getElementById('cfgAppId');
-
-      // Modal Instructions Elements
-      const instructionsModal = document.getElementById('instructionsModal');
-      const instructionsModalTitle = document.getElementById('instructionsModalTitle');
-      const instructionsMenuName = document.getElementById('instructionsMenuName');
-      const instructionsModalContent = document.getElementById('instructionsModalContent');
-      const btnCloseInstructionsModal = document.getElementById('btnCloseInstructionsModal');
-      const btnDismissInstructionsModal = document.getElementById('btnDismissInstructionsModal');
 
       function escapeHtml(str) {
         if (!str) return '';
@@ -898,12 +1164,197 @@
           .replace(/'/g, '&#39;');
       }
 
+      function formatDateTime(timestamp) {
+        if (!timestamp) return '-';
+        let date = null;
+        if (timestamp.toDate) {
+          date = timestamp.toDate();
+        } else if (timestamp instanceof Date) {
+          date = timestamp;
+        } else if (typeof timestamp === 'number' || typeof timestamp === 'string') {
+          date = new Date(timestamp);
+        }
+        if (!date || isNaN(date.getTime())) return '-';
+        return date.toLocaleDateString('th-TH', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      }
+
       function showStatus(message, type = 'info') {
         statusBanner.textContent = message;
         statusBanner.className = 'status-banner' + (type === 'error' ? ' error' : (type === 'success' ? ' success' : ''));
         statusBanner.style.display = 'block';
       }
 
+      // ----------------- Screen Routing -----------------
+      function updateScreenState() {
+        if (currentUser) {
+          authScreen.classList.remove('active');
+          appScreen.classList.add('active');
+          renderUserHeader();
+          renderMenuList();
+          renderMainPanel();
+        } else {
+          appScreen.classList.remove('active');
+          authScreen.classList.add('active');
+          resetAuthForm('login');
+        }
+      }
+
+      // ----------------- User Authentication -----------------
+      function loadCurrentUser() {
+        const stored = localStorage.getItem('recipe_current_user');
+        if (stored) {
+          try {
+            currentUser = JSON.parse(stored);
+          } catch (e) {
+            currentUser = null;
+          }
+        }
+        updateScreenState();
+      }
+
+      function renderUserHeader() {
+        if (currentUser) {
+          userHeaderArea.innerHTML =
+            '<div class="user-profile-badge">' +
+              '<span class="user-avatar">' + escapeHtml((currentUser.name || currentUser.phone || 'U').charAt(0).toUpperCase()) + '</span>' +
+              '<span style="font-weight: 600;">' + escapeHtml(currentUser.name || currentUser.phone) + '</span>' +
+              '<button type="button" class="btn-danger-ghost" id="btnLogout" style="padding: 2px 6px; font-size: 11px;">ออกจากระบบ</button>' +
+            '</div>';
+
+          document.getElementById('btnLogout').addEventListener('click', function () {
+            if (confirm('คุณต้องการออกจากระบบหรือไม่?')) {
+              currentUser = null;
+              localStorage.removeItem('recipe_current_user');
+              updateScreenState();
+            }
+          });
+        }
+      }
+
+      function resetAuthForm(mode = 'login') {
+        authMode = mode;
+        authErrorMsg.classList.remove('visible');
+        authPhone.value = '';
+        authPassword.value = '';
+        authDisplayName.value = '';
+
+        if (mode === 'login') {
+          tabAuthLogin.classList.add('active');
+          tabAuthRegister.classList.remove('active');
+          groupDisplayName.style.display = 'none';
+          btnSubmitAuth.textContent = 'เข้าสู่ระบบ';
+        } else {
+          tabAuthRegister.classList.add('active');
+          tabAuthLogin.classList.remove('active');
+          groupDisplayName.style.display = 'block';
+          btnSubmitAuth.textContent = 'สมัครสมาชิกใหม่';
+        }
+      }
+
+      tabAuthLogin.addEventListener('click', () => resetAuthForm('login'));
+      tabAuthRegister.addEventListener('click', () => resetAuthForm('register'));
+
+      landingAuthForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        authErrorMsg.classList.remove('visible');
+
+        const phone = authPhone.value.trim();
+        const password = authPassword.value.trim();
+        const displayName = authDisplayName.value.trim();
+
+        if (!/^[0-9]{9,10}$/.test(phone)) {
+          authErrorMsg.textContent = 'กรุณากรอกเบอร์โทรศัพท์ตัวเลข 9-10 หลักให้ถูกต้อง';
+          authErrorMsg.classList.add('visible');
+          return;
+        }
+
+        if (password.length < 4) {
+          authErrorMsg.textContent = 'รหัสผ่านต้องมีความยาวอย่างน้อย 4 ตัวอักษร';
+          authErrorMsg.classList.add('visible');
+          return;
+        }
+
+        if (authMode === 'register') {
+          if (!displayName) {
+            authErrorMsg.textContent = 'กรุณากรอกชื่อผู้ใช้งานหรือชื่อเชฟ';
+            authErrorMsg.classList.add('visible');
+            return;
+          }
+
+          if (db) {
+            db.collection('users').doc(phone).get().then(doc => {
+              if (doc.exists) {
+                authErrorMsg.textContent = 'เบอร์โทรนี้มีการสมัครสมาชิกไว้แล้ว กรุณากดเข้าสู่ระบบ';
+                authErrorMsg.classList.add('visible');
+              } else {
+                db.collection('users').doc(phone).set({
+                  phone: phone,
+                  name: displayName,
+                  password: password,
+                  createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                }).then(() => {
+                  currentUser = { phone: phone, name: displayName };
+                  localStorage.setItem('recipe_current_user', JSON.stringify(currentUser));
+                  recordActivity('register', 'สมาชิกใหม่', 'ลงทะเบียนและเข้าสู่ระบบ');
+                  updateScreenState();
+                });
+              }
+            }).catch(err => {
+              authErrorMsg.textContent = 'เกิดข้อผิดพลาด: ' + err.message;
+              authErrorMsg.classList.add('visible');
+            });
+          } else {
+            // Local fallback
+            const users = JSON.parse(localStorage.getItem('local_recipe_users') || '{}');
+            if (users[phone]) {
+              authErrorMsg.textContent = 'เบอร์โทรนี้มีการสมัครสมาชิกไว้แล้ว กรุณากดเข้าสู่ระบบ';
+              authErrorMsg.classList.add('visible');
+              return;
+            }
+            users[phone] = { phone, name: displayName, password };
+            localStorage.setItem('local_recipe_users', JSON.stringify(users));
+            currentUser = { phone, name: displayName };
+            localStorage.setItem('recipe_current_user', JSON.stringify(currentUser));
+            recordActivity('register', 'สมาชิกใหม่', 'ลงทะเบียนและเข้าสู่ระบบ');
+            updateScreenState();
+          }
+        } else {
+          // Login
+          if (db) {
+            db.collection('users').doc(phone).get().then(doc => {
+              if (!doc.exists || doc.data().password !== password) {
+                authErrorMsg.textContent = 'เบอร์โทรหรือรหัสผ่านไม่ถูกต้อง';
+                authErrorMsg.classList.add('visible');
+              } else {
+                currentUser = { phone: phone, name: doc.data().name || phone };
+                localStorage.setItem('recipe_current_user', JSON.stringify(currentUser));
+                updateScreenState();
+              }
+            }).catch(err => {
+              authErrorMsg.textContent = 'เกิดข้อผิดพลาด: ' + err.message;
+              authErrorMsg.classList.add('visible');
+            });
+          } else {
+            const users = JSON.parse(localStorage.getItem('local_recipe_users') || '{}');
+            if (!users[phone] || users[phone].password !== password) {
+              authErrorMsg.textContent = 'เบอร์โทรหรือรหัสผ่านไม่ถูกต้อง';
+              authErrorMsg.classList.add('visible');
+              return;
+            }
+            currentUser = { phone, name: users[phone].name || phone };
+            localStorage.setItem('recipe_current_user', JSON.stringify(currentUser));
+            updateScreenState();
+          }
+        }
+      });
+
+      // ----------------- Storage & Database -----------------
       function getEffectiveConfig() {
         const custom = localStorage.getItem('recipe_firebase_config');
         if (custom) {
@@ -917,21 +1368,21 @@
 
       function initStorage() {
         const config = getEffectiveConfig();
-
         if (config.apiKey && config.projectId) {
           try {
             if (!firebase.apps.length) {
               firebase.initializeApp(config);
             }
             db = firebase.firestore();
-            showStatus('เชื่อมต่อ Cloud Firestore เรียบร้อย (ข้อมูลซิงก์ตรงกันทุกอุปกรณ์แบบ Real-time)', 'success');
+            showStatus('เชื่อมต่อ Cloud Firestore เรียบร้อย (ข้อมูลและประวัติซิงก์ตรงกันทุกอุปกรณ์)', 'success');
             listenToDatabase();
+            listenToLogs();
           } catch (err) {
             showStatus('เชื่อมต่อ Firebase Cloud ไม่สำเร็จ: ' + err.message + ' (สลับไปใช้ Local Storage ในเครื่อง)', 'error');
             initLocalStorageFallback();
           }
         } else {
-          showStatus('กำลังใช้งานโหมด Local Storage ในเครื่อง (โปรดใส่ค่า Firebase Config ในโค้ดหรือกด "ตั้งค่า Firebase" เพื่อให้ทุกเครื่องเห็นข้อมูลเดียวกัน)');
+          showStatus('กำลังใช้งานโหมด Local Storage ในเครื่อง (ใส่ค่า Firebase Config ในโค้ดเพื่อให้ทุกเครื่องซิงก์กัน)');
           initLocalStorageFallback();
         }
       }
@@ -940,11 +1391,14 @@
         db = null;
         const local = localStorage.getItem('local_recipe_menus');
         menus = local ? JSON.parse(local) : [];
+        activityLogs = JSON.parse(localStorage.getItem('local_activity_logs') || '[]');
         if (menus.length > 0 && !selectedMenuId) {
           selectedMenuId = menus[0].id;
         }
-        renderMenuList();
-        renderMainPanel();
+        if (currentUser) {
+          renderMenuList();
+          renderMainPanel();
+        }
       }
 
       function listenToDatabase() {
@@ -957,39 +1411,106 @@
           if (menus.length > 0 && !selectedMenuId) {
             selectedMenuId = menus[0].id;
           }
-          renderMenuList();
-          renderMainPanel();
+          if (currentUser) {
+            renderMenuList();
+            renderMainPanel();
+          }
         }, (err) => {
-          showStatus('เกิดข้อผิดพลาดในการโหลดข้อมูลจาก Firestore: ' + err.message, 'error');
+          showStatus('เกิดข้อผิดพลาดในการโหลดข้อมูลเมนู: ' + err.message, 'error');
         });
       }
 
+      function listenToLogs() {
+        if (!db) return;
+        db.collection('activity_logs').orderBy('timestamp', 'desc').limit(50).onSnapshot((snapshot) => {
+          activityLogs = [];
+          snapshot.forEach(doc => {
+            activityLogs.push({ id: doc.id, ...doc.data() });
+          });
+        });
+      }
+
+      function recordActivity(action, menuName, details = '') {
+        const actorName = currentUser ? currentUser.name : 'บุคคลทั่วไป';
+        const actorPhone = currentUser ? currentUser.phone : '-';
+
+        const logItem = {
+          action: action, // 'create' | 'edit' | 'delete' | 'register'
+          menuName: menuName,
+          details: details,
+          actorName: actorName,
+          actorPhone: actorPhone,
+          timestamp: new Date()
+        };
+
+        if (db) {
+          db.collection('activity_logs').add({
+            ...logItem,
+            timestamp: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        } else {
+          activityLogs.unshift(logItem);
+          localStorage.setItem('local_activity_logs', JSON.stringify(activityLogs));
+        }
+      }
+
       function saveMenuRecord(menuData, menuId = null) {
+        const actorName = currentUser ? currentUser.name : 'บุคคลทั่วไป';
+        const actorPhone = currentUser ? currentUser.phone : '-';
+
         if (db) {
           if (menuId) {
             return db.collection('recipes').doc(menuId).update({
               name: menuData.name,
               ingredients: menuData.ingredients,
               instructions: menuData.instructions || '',
+              lastEditedByName: actorName,
+              lastEditedByPhone: actorPhone,
               updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(() => {
+              recordActivity('edit', menuData.name, 'แก้ไขชื่อเมนูหรือวัตถุดิบ');
             });
           } else {
             return db.collection('recipes').add({
               name: menuData.name,
               ingredients: menuData.ingredients,
               instructions: menuData.instructions || '',
+              createdByName: actorName,
+              createdByPhone: actorPhone,
               createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(() => {
+              recordActivity('create', menuData.name, 'เพิ่มเมนูอาหารใหม่');
             });
           }
         } else {
           if (menuId) {
             const idx = menus.findIndex(m => m.id === menuId);
-            if (idx !== -1) menus[idx] = { id: menuId, ...menuData };
+            if (idx !== -1) {
+              menus[idx] = {
+                ...menus[idx],
+                name: menuData.name,
+                ingredients: menuData.ingredients,
+                instructions: menuData.instructions || '',
+                lastEditedByName: actorName,
+                lastEditedByPhone: actorPhone,
+                updatedAt: new Date().toISOString()
+              };
+            }
             selectedMenuId = menuId;
+            recordActivity('edit', menuData.name, 'แก้ไขชื่อเมนูหรือวัตถุดิบ');
           } else {
-            const newMenu = { id: 'local_' + Date.now(), ...menuData };
+            const newMenu = {
+              id: 'local_' + Date.now(),
+              name: menuData.name,
+              ingredients: menuData.ingredients,
+              instructions: menuData.instructions || '',
+              createdByName: actorName,
+              createdByPhone: actorPhone,
+              createdAt: new Date().toISOString()
+            };
             menus.unshift(newMenu);
             selectedMenuId = newMenu.id;
+            recordActivity('create', menuData.name, 'เพิ่มเมนูอาหารใหม่');
           }
           localStorage.setItem('local_recipe_menus', JSON.stringify(menus));
           renderMenuList();
@@ -998,31 +1519,35 @@
         }
       }
 
-      function deleteMenuRecord(menuId) {
+      function deleteMenuRecord(menuId, menuName) {
         if (db) {
-          return db.collection('recipes').doc(menuId).delete();
+          return db.collection('recipes').doc(menuId).delete().then(() => {
+            recordActivity('delete', menuName, 'ลบเมนูอาหารออกจากระบบ');
+          });
         } else {
           menus = menus.filter(m => m.id !== menuId);
           localStorage.setItem('local_recipe_menus', JSON.stringify(menus));
           selectedMenuId = menus.length > 0 ? menus[0].id : null;
+          recordActivity('delete', menuName, 'ลบเมนูอาหารออกจากระบบ');
           renderMenuList();
           renderMainPanel();
           return Promise.resolve();
         }
       }
 
+      // ----------------- UI Rendering -----------------
       function openCreateForm() {
         viewMode = 'form';
         editingMenuId = null;
         renderMenuList();
-        renderMainPanel();
+        renderFormPanel();
       }
 
       function openEditForm(menuId) {
         viewMode = 'form';
         editingMenuId = menuId;
         renderMenuList();
-        renderMainPanel();
+        renderFormPanel();
       }
 
       function selectMenu(menuId) {
@@ -1056,7 +1581,7 @@
                 '</svg>' +
               '</div>' +
               '<p class="empty-title">ยังไม่มีรายการเมนู</p>' +
-              '<p class="empty-desc">เริ่มต้นด้วยการเพิ่มเมนูอาหารและระบุวัตถุดิบที่ใช้</p>' +
+              '<p class="empty-desc">เริ่มต้นด้วยการเพิ่มเมนูอาหารและระบุวัตถุดิบ</p>' +
               '<button type="button" class="btn btn-secondary btn-sm" id="btnEmptyAddMenu">+ เพิ่มเมนูแรก</button>' +
             '</div>';
 
@@ -1070,8 +1595,8 @@
         if (filtered.length === 0) {
           menuListContainer.innerHTML =
             '<div class="empty-state" style="padding: var(--space-6) var(--space-4);">' +
-              '<p class="empty-title" style="font-size: 15px;">ไม่พบเมนูที่ค้นหา</p>' +
-              '<p class="empty-desc" style="font-size: 13px;">ลองค้นหาด้วยคำอื่น หรือกดล้างคำค้นหา</p>' +
+              '<p class="empty-title" style="font-size: 14px;">ไม่พบเมนูที่ค้นหา</p>' +
+              '<p class="empty-desc" style="font-size: 12px;">ลองค้นหาด้วยคำอื่น หรือกดล้างคำค้นหา</p>' +
             '</div>';
           return;
         }
@@ -1084,7 +1609,7 @@
             '<li>' +
               '<button type="button" class="menu-item-btn ' + (isActive ? 'active' : '') + '" data-menu-id="' + escapeHtml(menu.id) + '">' +
                 '<span class="menu-item-name">' + escapeHtml(menu.name) + '</span>' +
-                '<svg class="menu-item-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--muted); opacity:0.6;">' +
                   '<polyline points="9 18 15 12 9 6"></polyline>' +
                 '</svg>' +
               '</button>' +
@@ -1098,20 +1623,6 @@
             selectMenu(btn.getAttribute('data-menu-id'));
           });
         });
-      }
-
-      function openInstructionsModal(menu) {
-        instructionsMenuName.textContent = 'เมนู: ' + menu.name;
-        if (menu.instructions && menu.instructions.trim()) {
-          instructionsModalContent.textContent = menu.instructions.trim();
-        } else {
-          instructionsModalContent.innerHTML = '<span style="color: var(--muted); font-style: italic;">เมนูนี้ยังไม่ได้ระบุขั้นตอนหรือวิธีทำไว้ สามารถกดปุ่ม "แก้ไขเมนู" เพื่อเพิ่มวิธีทำได้ค่ะ</span>';
-        }
-        instructionsModal.classList.add('open');
-      }
-
-      function closeInstructionsModal() {
-        instructionsModal.classList.remove('open');
       }
 
       function renderMainPanel() {
@@ -1132,8 +1643,8 @@
                   '<line x1="12" y1="16" x2="12.01" y2="16"></line>' +
                 '</svg>' +
               '</div>' +
-              '<p class="empty-title">เลือกเมนูอาหารเพื่อดูรายละเอียดวัตถุดิบ</p>' +
-              '<p class="empty-desc">กดที่รายการเมนูทางด้านซ้าย หรือเพิ่มเมนูอาหารใหม่เพื่อบันทึกน้ำหนักและปริมาณวัตถุดิบ</p>' +
+              '<p class="empty-title">เลือกเมนูอาหารเพื่อดูรายละเอียด</p>' +
+              '<p class="empty-desc">กดที่รายการเมนูทางซ้าย หรือเพิ่มเมนูใหม่เพื่อบันทึกสูตร</p>' +
               '<button type="button" class="btn btn-primary" id="btnDetailEmptyAdd">+ เพิ่มเมนูใหม่</button>' +
             '</div>';
 
@@ -1155,6 +1666,16 @@
             '</tr>';
         });
 
+        const creatorInfo = currentMenu.createdByName
+          ? `${escapeHtml(currentMenu.createdByName)} (${escapeHtml(currentMenu.createdByPhone || '-')})`
+          : 'ไม่ระบุ';
+        const createdDate = formatDateTime(currentMenu.createdAt);
+
+        const editorInfo = currentMenu.lastEditedByName
+          ? `${escapeHtml(currentMenu.lastEditedByName)} (${escapeHtml(currentMenu.lastEditedByPhone || '-')})`
+          : null;
+        const editedDate = formatDateTime(currentMenu.updatedAt);
+
         mainPanel.innerHTML =
           '<div class="card-body">' +
             '<div class="recipe-header">' +
@@ -1170,10 +1691,26 @@
                   '</svg>' +
                   'ดูวิธีทำ' +
                 '</button>' +
-                '<button type="button" class="btn btn-secondary btn-sm" id="btnEditRecipe">แก้ไขเมนู</button>' +
+                '<button type="button" class="btn btn-secondary btn-sm" id="btnEditRecipe">แก้ไขเมนู (รวมชื่อ)</button>' +
                 '<button type="button" class="btn btn-danger-ghost" id="btnDeleteRecipe">ลบเมนู</button>' +
               '</div>' +
             '</div>' +
+
+            '<!-- แถบประวัติว่าใครเพิ่มหรือแก้ไข -->' +
+            '<div class="recipe-meta-box">' +
+              '<div class="meta-item">' +
+                '<span>👤 เพิ่มโดย:</span>' +
+                '<span class="meta-user-tag">' + creatorInfo + '</span>' +
+                '<span>(' + createdDate + ')</span>' +
+              '</div>' +
+              (editorInfo ?
+                '<div class="meta-item">' +
+                  '<span>✏️ แก้ไขล่าสุดโดย:</span>' +
+                  '<span class="meta-user-tag">' + editorInfo + '</span>' +
+                  '<span>(' + editedDate + ')</span>' +
+                '</div>' : '') +
+            '</div>' +
+
             '<div class="section-label">' +
               '<span>วัตถุดิบที่ต้องใช้ในเมนู</span>' +
               '<span class="section-hint">เรียงตามลำดับที่บันทึกไว้</span>' +
@@ -1204,8 +1741,8 @@
         });
 
         document.getElementById('btnDeleteRecipe').addEventListener('click', function () {
-          if (confirm('คุณต้องการลบเมนู "' + currentMenu.name + '" ใช่หรือไม่?')) {
-            deleteMenuRecord(currentMenu.id);
+          if (confirm('คุณต้องการลบเมนู "' + currentMenu.name + '" ใช่หรือไม่? (การกระทำนี้จะถูกบันทึกลงประวัติ)')) {
+            deleteMenuRecord(currentMenu.id, currentMenu.name);
           }
         });
       }
@@ -1235,20 +1772,20 @@
 
         mainPanel.innerHTML =
           '<div class="card-header">' +
-            '<h2 class="card-title">' + (editingMenu ? 'แก้ไขเมนูอาหาร' : 'เพิ่มเมนูอาหารใหม่') + '</h2>' +
+            '<h2 class="card-title">' + (editingMenu ? '✏️ แก้ไขเมนูอาหาร (สามารถเปลี่ยนชื่อเมนูได้)' : '➕ เพิ่มเมนูอาหารใหม่') + '</h2>' +
           '</div>' +
           '<div class="card-body">' +
             '<form id="recipeForm" novalidate>' +
               '<div class="form-group">' +
-                '<label class="form-label" for="menuNameInput">ชื่อเมนูอาหาร</label>' +
-                '<input type="text" id="menuNameInput" class="input" placeholder="เช่น ข้าวผัดกะเพราไก่, ต้มยำกุ้ง" value="' + escapeHtml(initialName) + '" required>' +
+                '<label class="form-label" for="menuNameInput">ชื่อเมนูอาหาร *</label>' +
+                '<input type="text" id="menuNameInput" class="input" placeholder="พิมพ์ชื่อเมนูอาหาร เช่น ข้าวผัดกะเพราไก่, ต้มยำกุ้ง" value="' + escapeHtml(initialName) + '" required>' +
                 '<div class="error-msg" id="menuNameError">กรุณาระบุชื่อเมนูอาหาร</div>' +
               '</div>' +
 
               '<div class="form-group">' +
                 '<div class="section-label">' +
                   '<span>รายการวัตถุดิบ น้ำหนัก และปริมาณ</span>' +
-                  '<span class="section-hint">กดปุ่ม ▲ ▼ เพื่อเลื่อนจัดเรียงลำดับวัตถุดิบได้เอง</span>' +
+                  '<span class="section-hint">กดปุ่ม ▲ ▼ เพื่อเลื่อนจัดเรียงลำดับวัตถุดิบ</span>' +
                 '</div>' +
                 '<div class="ing-rows-header">' +
                   '<span>ชื่อวัตถุดิบ</span>' +
@@ -1263,13 +1800,13 @@
 
               '<div class="form-group">' +
                 '<label class="form-label" for="menuInstructionsInput">ขั้นตอนการทำ / สูตรวิธีทำ (ไม่บังคับ)</label>' +
-                '<textarea id="menuInstructionsInput" class="input" rows="6" placeholder="ระบุขั้นตอนการปรุง เช่น:&#10;1. ตั้งกระทะใส่น้ำมันและผัดกระเทียมพริกจนหอม&#10;2. ใส่เนื้อไก่ลงไปผัดจนสุกทั่ว...">' + escapeHtml(initialInstructions) + '</textarea>' +
-                '<span style="font-size: 12px; color: var(--muted); display: block; margin-top: 4px;">* ข้อความวิธีทำจะไม่แสดงรบกวนในหน้าหลักทันที แต่จะเปิดเป็นหน้าต่างป๊อปอัปเมื่อกดปุ่ม &quot;ดูวิธีทำ&quot;</span>' +
+                '<textarea id="menuInstructionsInput" class="input" rows="5" placeholder="ระบุขั้นตอนการปรุง เช่น:&#10;1. โขลกพริกกับกระเทียมให้พอแหลก&#10;2. ตั้งกระทะผัดเนื้อสัตว์จนสุก...">' + escapeHtml(initialInstructions) + '</textarea>' +
+                '<span style="font-size: 11px; color: var(--muted); display: block; margin-top: 4px;">* วิธีทำจะแสดงในหน้าต่างป๊อปอัปเมื่อกดปุ่ม &quot;ดูวิธีทำ&quot;</span>' +
               '</div>' +
 
               '<div class="form-footer">' +
                 '<button type="button" class="btn btn-secondary" id="btnCancelForm">ยกเลิก</button>' +
-                '<button type="submit" class="btn btn-primary">บันทึกเมนู</button>' +
+                '<button type="submit" class="btn btn-primary">' + (editingMenu ? 'บันทึกการแก้ไข' : 'บันทึกเมนูใหม่') + '</button>' +
               '</div>' +
             '</form>' +
           '</div>';
@@ -1287,18 +1824,16 @@
           const row = document.createElement('div');
           row.className = 'ing-row';
           row.innerHTML =
-            '<input type="text" class="input ing-name" placeholder="ชื่อวัตถุดิบ (เช่น เนื้อไก่)" aria-label="ชื่อวัตถุดิบ" value="' + escapeHtml(item.name) + '">' +
-            '<input type="text" class="input ing-weight" placeholder="น้ำหนัก (เช่น 150 กรัม)" aria-label="น้ำหนัก" value="' + escapeHtml(item.weight) + '">' +
-            '<input type="text" class="input ing-qty" placeholder="ปริมาณ (เช่น 1 ถ้วย)" aria-label="ปริมาณ" value="' + escapeHtml(item.quantity) + '">' +
+            '<input type="text" class="input ing-name" placeholder="ชื่อวัตถุดิบ" value="' + escapeHtml(item.name) + '">' +
+            '<input type="text" class="input ing-weight" placeholder="น้ำหนัก (เช่น 150 กรัม)" value="' + escapeHtml(item.weight) + '">' +
+            '<input type="text" class="input ing-qty" placeholder="ปริมาณ (เช่น 1 ถ้วย)" value="' + escapeHtml(item.quantity) + '">' +
             '<div class="row-actions-group">' +
-              '<button type="button" class="action-icon-btn move-up-btn" title="เลื่อนขึ้น" aria-label="เลื่อนขึ้น">▲</button>' +
-              '<button type="button" class="action-icon-btn move-down-btn" title="เลื่อนลง" aria-label="เลื่อนลง">▼</button>' +
-              '<button type="button" class="action-icon-btn remove-row-btn" title="ลบวัตถุดิบนี้" aria-label="ลบวัตถุดิบนี้">✕</button>' +
+              '<button type="button" class="action-icon-btn move-up-btn" title="เลื่อนขึ้น">▲</button>' +
+              '<button type="button" class="action-icon-btn move-down-btn" title="เลื่อนลง">▼</button>' +
+              '<button type="button" class="action-icon-btn remove-row-btn" title="ลบ">✕</button>' +
             '</div>';
 
-          // ปุ่มเลื่อนขึ้น
-          const upBtn = row.querySelector('.move-up-btn');
-          upBtn.addEventListener('click', function () {
+          row.querySelector('.move-up-btn').addEventListener('click', function () {
             const prev = row.previousElementSibling;
             if (prev) {
               ingRowsContainer.insertBefore(row, prev);
@@ -1306,9 +1841,7 @@
             }
           });
 
-          // ปุ่มเลื่อนลง
-          const downBtn = row.querySelector('.move-down-btn');
-          downBtn.addEventListener('click', function () {
+          row.querySelector('.move-down-btn').addEventListener('click', function () {
             const next = row.nextElementSibling;
             if (next) {
               ingRowsContainer.insertBefore(next, row);
@@ -1316,9 +1849,7 @@
             }
           });
 
-          // ปุ่มลบ
-          const removeBtn = row.querySelector('.remove-row-btn');
-          removeBtn.addEventListener('click', function () {
+          row.querySelector('.remove-row-btn').addEventListener('click', function () {
             if (ingRowsContainer.children.length > 1) {
               row.remove();
             } else {
@@ -1333,9 +1864,7 @@
           updateRowButtons(ingRowsContainer);
         }
 
-        initialIngredients.forEach(function (ing) {
-          addIngredientRowElement(ing);
-        });
+        initialIngredients.forEach(ing => addIngredientRowElement(ing));
 
         btnAddIngredientRow.addEventListener('click', function () {
           addIngredientRowElement({ name: '', weight: '', quantity: '' });
@@ -1403,39 +1932,69 @@
         menuNameInput.focus();
       }
 
-      // ระบบค้นหาเมนู
-      menuSearchInput.addEventListener('input', function (e) {
-        searchQuery = e.target.value;
-        btnClearSearch.style.display = searchQuery ? 'inline-flex' : 'none';
-        renderMenuList();
-      });
+      // ----------------- Modal Handlers -----------------
+      function openInstructionsModal(menu) {
+        instructionsMenuName.textContent = 'เมนู: ' + menu.name;
+        if (menu.instructions && menu.instructions.trim()) {
+          instructionsModalContent.textContent = menu.instructions.trim();
+        } else {
+          instructionsModalContent.innerHTML = '<span style="color: var(--muted); font-style: italic;">ยังไม่ได้ระบุขั้นตอนวิธีทำไว้ สามารถกดปุ่ม "แก้ไขเมนู" เพื่อเพิ่มวิธีทำได้ค่ะ</span>';
+        }
+        instructionsModal.classList.add('open');
+      }
 
-      btnClearSearch.addEventListener('click', function () {
-        menuSearchInput.value = '';
-        searchQuery = '';
-        btnClearSearch.style.display = 'none';
-        renderMenuList();
-        menuSearchInput.focus();
-      });
+      function closeInstructionsModal() {
+        instructionsModal.classList.remove('open');
+      }
 
-      // Modal Instructions Handlers
       btnCloseInstructionsModal.addEventListener('click', closeInstructionsModal);
       btnDismissInstructionsModal.addEventListener('click', closeInstructionsModal);
-      instructionsModal.addEventListener('click', function (e) {
-        if (e.target === instructionsModal) {
-          closeInstructionsModal();
-        }
-      });
 
-      // Modal Config Handlers
+      // Activity Logs Modal
+      function openLogsModal() {
+        if (activityLogs.length === 0) {
+          logsContainer.innerHTML = '<p style="text-align:center; color:var(--muted); padding:20px;">ยังไม่มีประวัติกิจกรรมในระบบ</p>';
+        } else {
+          let listHtml = '<ul class="log-list">';
+          activityLogs.forEach(log => {
+            const actionClass = log.action === 'create' ? 'create' : (log.action === 'edit' ? 'edit' : (log.action === 'delete' ? 'delete' : 'register'));
+            const actionText = log.action === 'create' ? 'เพิ่มเมนู' : (log.action === 'edit' ? 'แก้ไข' : (log.action === 'delete' ? 'ลบเมนู' : 'สมัครสมาชิก'));
+
+            listHtml +=
+              '<li class="log-item">' +
+                '<span class="log-tag ' + actionClass + '">' + actionText + '</span>' +
+                '<div class="log-content">' +
+                  '<div><strong>' + escapeHtml(log.menuName || '') + '</strong>: ' + escapeHtml(log.details || '') + '</div>' +
+                  '<div class="log-meta">' +
+                    'โดย: <strong>' + escapeHtml(log.actorName || 'บุคคลทั่วไป') + '</strong> (เบอร์โทร: ' + escapeHtml(log.actorPhone || '-') + ') ' +
+                    '• เวลา: ' + formatDateTime(log.timestamp) +
+                  '</div>' +
+                '</div>' +
+              '</li>';
+          });
+          listHtml += '</ul>';
+          logsContainer.innerHTML = listHtml;
+        }
+        logsModal.classList.add('open');
+      }
+
+      function closeLogsModal() {
+        logsModal.classList.remove('open');
+      }
+
+      btnOpenLogs.addEventListener('click', openLogsModal);
+      btnCloseLogsModal.addEventListener('click', closeLogsModal);
+      btnDismissLogsModal.addEventListener('click', closeLogsModal);
+
+      // Config Modal Handlers
       function openConfigModal() {
         const current = getEffectiveConfig();
-        cfgApiKey.value = current.apiKey || '';
-        cfgAuthDomain.value = current.authDomain || '';
-        cfgProjectId.value = current.projectId || '';
-        cfgStorageBucket.value = current.storageBucket || '';
-        cfgMessagingSenderId.value = current.messagingSenderId || '';
-        cfgAppId.value = current.appId || '';
+        document.getElementById('cfgApiKey').value = current.apiKey || '';
+        document.getElementById('cfgAuthDomain').value = current.authDomain || '';
+        document.getElementById('cfgProjectId').value = current.projectId || '';
+        document.getElementById('cfgStorageBucket').value = current.storageBucket || '';
+        document.getElementById('cfgMessagingSenderId').value = current.messagingSenderId || '';
+        document.getElementById('cfgAppId').value = current.appId || '';
         configModal.classList.add('open');
       }
 
@@ -1449,12 +2008,12 @@
 
       btnSaveConfig.addEventListener('click', function () {
         const newConfig = {
-          apiKey: cfgApiKey.value.trim(),
-          authDomain: cfgAuthDomain.value.trim(),
-          projectId: cfgProjectId.value.trim(),
-          storageBucket: cfgStorageBucket.value.trim(),
-          messagingSenderId: cfgMessagingSenderId.value.trim(),
-          appId: cfgAppId.value.trim()
+          apiKey: document.getElementById('cfgApiKey').value.trim(),
+          authDomain: document.getElementById('cfgAuthDomain').value.trim(),
+          projectId: document.getElementById('cfgProjectId').value.trim(),
+          storageBucket: document.getElementById('cfgStorageBucket').value.trim(),
+          messagingSenderId: document.getElementById('cfgMessagingSenderId').value.trim(),
+          appId: document.getElementById('cfgAppId').value.trim()
         };
 
         if (!newConfig.projectId || !newConfig.apiKey) {
@@ -1475,16 +2034,26 @@
         }
       });
 
-      configModal.addEventListener('click', function (e) {
-        if (e.target === configModal) {
-          closeConfigModal();
-        }
+      // Search Events
+      menuSearchInput.addEventListener('input', function (e) {
+        searchQuery = e.target.value;
+        btnClearSearch.style.display = searchQuery ? 'inline-flex' : 'none';
+        renderMenuList();
+      });
+
+      btnClearSearch.addEventListener('click', function () {
+        menuSearchInput.value = '';
+        searchQuery = '';
+        btnClearSearch.style.display = 'none';
+        renderMenuList();
+        menuSearchInput.focus();
       });
 
       btnAddMenuHeader.addEventListener('click', openCreateForm);
 
-      // เริ่มต้นระบบ
+      // Start App
       initStorage();
+      loadCurrentUser();
     })();
   </script>
 </body>
